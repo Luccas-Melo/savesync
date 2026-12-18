@@ -1,0 +1,20 @@
+2026-11-09 12:48:04.438 [INFO ] SaveSync 0.1.0 starting (device=device-a, games=1)
+2026-11-09 12:48:04.445 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\a\save (1 files, 8 bytes)
+2026-11-09 12:48:04.476 [INFO ] v2: test -> revision 1 (1 files, 8 bytes, digest bdd99a5e0679)
+2026-11-09 12:48:04.496 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:04.496 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:04.702 [INFO ] SaveSync 0.1.0 starting (device=device-a, games=1)
+2026-11-09 12:48:04.717 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\a\save (1 files, 15 bytes)
+2026-11-09 12:48:04.767 [INFO ] v2: test -> revision 2 (1 files, 15 bytes, digest b33fff51f2b8)
+2026-11-09 12:48:04.796 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:04.796 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:05.593 [INFO ] SaveSync 0.1.0 starting (device=device-a, games=1)
+2026-11-09 12:48:05.625 [INFO ] download: v2 revision 3 -> C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\a\save
+2026-11-09 12:48:05.648 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\a\save.savesync-backup-13064-54841406
+2026-11-09 12:48:05.668 [INFO ] download: done for test (rev 3)
+2026-11-09 12:48:05.669 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:05.752 [INFO ] SaveSync 0.1.0 starting (device=device-a, games=1)
+2026-11-09 12:48:05.766 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\a\save (1 files, 15 bytes)
+2026-11-09 12:48:05.819 [INFO ] v2: test -> revision 4 (1 files, 15 bytes, digest 6af0300b5d2b)
+2026-11-09 12:48:05.848 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:05.848 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir

@@ -1,0 +1,14 @@
+{"args":["--sync"],"status":0,"stdout":"sync: 1 up, 0 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 0 up, 0 down, 1 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 0 up, 1 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 1 up, 0 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--history","test"],"status":0,"stdout":"historico de test (1 revisoes):\r\n  rev 1    20261106-170444  test-a               17 bytes\r\n","stderr":""}
+{"args":["--restore","test","1"],"status":0,"stdout":"revisao 1 restaurada e publicada como nova revisao\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 0 up, 0 down, 1 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 0 up, 1 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 1 up, 0 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--sync"],"status":0,"stdout":"sync: 0 up, 1 down, 0 in-sync, 0 failed\r\n","stderr":""}
+{"args":["--restore","test","9999"],"status":1,"stdout":"restore falhou; confira o log e as copias de recuperacao\r\n","stderr":""}
+{"args":["--sync"],"status":1,"stdout":"sync: 0 up, 0 down, 0 in-sync, 1 failed\r\n","stderr":""}
+{"args":["--sync-upload"],"status":1,"stdout":"upload: 0 ok, 1 failed\r\n","stderr":""}
+{"args":["--restore","test","1"],"status":1,"stdout":"restore falhou; confira o log e as copias de recuperacao\r\n","stderr":""}

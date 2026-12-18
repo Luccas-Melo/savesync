@@ -1,0 +1,55 @@
+2026-11-06 17:16:24.372 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:24.378 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 3 bytes)
+2026-11-06 17:16:24.431 [INFO ] v2: test -> revision 1 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-06 17:16:24.447 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:24.447 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-06 17:16:24.504 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:24.537 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (2 files, 8 bytes)
+2026-11-06 17:16:24.580 [INFO ] v2: test -> revision 2 (2 files, 8 bytes, digest 27a654e745b9)
+2026-11-06 17:16:24.605 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:24.605 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-06 17:16:24.666 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:24.666 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-06 17:16:24.877 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save.savesync-backup-19028-12184593
+2026-11-06 17:16:24.889 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 3 bytes)
+2026-11-06 17:16:24.935 [INFO ] v2: test -> revision 3 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-06 17:16:24.963 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:25.070 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\missing-rclone.exe" lsd "test:SaveSync"
+2026-11-06 17:16:25.072 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\missing-rclone.exe" lsf "test:SaveSync" --recursive --files-only --include "/game-*.zip" --include "/game-*-metadata.json" --include "/game-list.json" --include "/v2/**"
+2026-11-06 17:16:25.123 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:25.125 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\missing-rclone.exe" lsf "test:SaveSync" --recursive --files-only --include "/game-*.zip" --include "/game-*-metadata.json" --include "/game-list.json" --include "/v2/**"
+2026-11-06 17:16:25.720 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:25.721 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-06 17:16:25.802 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 11 bytes)
+2026-11-06 17:16:26.016 [INFO ] v2: test -> revision 4 (1 files, 11 bytes, digest 7090d70a301b)
+2026-11-06 17:16:26.046 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.082 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 11 bytes)
+2026-11-06 17:16:26.143 [INFO ] v2: test -> revision 5 (1 files, 11 bytes, digest 876c95c92b67)
+2026-11-06 17:16:26.204 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.233 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 11 bytes)
+2026-11-06 17:16:26.293 [INFO ] v2: test -> revision 6 (1 files, 11 bytes, digest 7e292a644da9)
+2026-11-06 17:16:26.320 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.352 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 11 bytes)
+2026-11-06 17:16:26.413 [INFO ] v2: test -> revision 7 (1 files, 11 bytes, digest c9f57301a29c)
+2026-11-06 17:16:26.443 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.474 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 11 bytes)
+2026-11-06 17:16:26.533 [INFO ] v2: test -> revision 8 (1 files, 11 bytes, digest ee872518b856)
+2026-11-06 17:16:26.562 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.627 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (1 files, 13 bytes)
+2026-11-06 17:16:26.686 [INFO ] v2: test -> revision 9 (1 files, 13 bytes, digest efe91d73eb2b)
+2026-11-06 17:16:26.712 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.778 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (2 files, 2097165 bytes)
+2026-11-06 17:16:26.836 [INFO ] v2: test -> revision 10 (2 files, 2097165 bytes, digest ef1343b29778)
+2026-11-06 17:16:26.878 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:26.921 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (2 files, 2097165 bytes)
+2026-11-06 17:16:26.987 [INFO ] v2: test -> revision 11 (2 files, 2097165 bytes, digest 6a4034648b18)
+2026-11-06 17:16:27.014 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:27.060 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (2 files, 2097165 bytes)
+2026-11-06 17:16:27.144 [INFO ] v2: test -> revision 12 (2 files, 2097165 bytes, digest d16d77718b73)
+2026-11-06 17:16:27.169 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:27.998 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 17:16:28.028 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-06 17:16:48.134 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\preferences-api-1793996184047\save (2 files, 2097165 bytes)
+2026-11-06 17:16:48.213 [INFO ] v2: test -> revision 13 (2 files, 2097165 bytes, digest d16d77718b73)
+2026-11-06 17:16:48.227 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 17:16:48.227 [INFO ] auto pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed

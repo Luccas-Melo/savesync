@@ -1,0 +1,29 @@
+2026-11-09 12:48:04.553 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:04.597 [INFO ] download: v2 revision 1 -> C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\save
+2026-11-09 12:48:04.641 [INFO ] download: done for test (rev 1)
+2026-11-09 12:48:04.641 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:04.954 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:04.967 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir
+2026-11-09 12:48:05.032 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.123 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.136 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir
+2026-11-09 12:48:05.193 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.207 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir
+2026-11-09 12:48:05.268 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.280 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\save (1 files, 14 bytes)
+2026-11-09 12:48:05.292 [ERROR] v2: CONFLICT on test (cloud rev 2, local base 1) - local copy at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\data\conflicts\test-20261109-124805-18236-1.zip
+2026-11-09 12:48:05.293 [INFO ] notify: Conflito em test: sua versao local foi guardada em conflicts.
+2026-11-09 12:48:05.360 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.390 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\save (1 files, 14 bytes)
+2026-11-09 12:48:05.440 [INFO ] v2: test -> revision 3 (1 files, 14 bytes, digest e54af487646d)
+2026-11-09 12:48:05.457 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:05.533 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.967 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:05.988 [ERROR] v2: test had local changes - parked at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\data\conflicts\test-20261109-124805-16164-1.zip before pulling rev 4
+2026-11-09 12:48:05.988 [INFO ] notify: test tinha alteracoes locais; copia guardada em conflicts.
+2026-11-09 12:48:05.989 [INFO ] download: v2 revision 4 -> C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\save
+2026-11-09 12:48:06.000 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\b\save.savesync-backup-16164-54841765
+2026-11-09 12:48:06.006 [INFO ] download: done for test (rev 4)
+2026-11-09 12:48:06.142 [INFO ] SaveSync 0.1.0 starting (device=device-b, games=1)
+2026-11-09 12:48:06.154 [INFO ] sync: test -> in sync
+2026-11-09 12:48:06.154 [INFO ] sync pass: 1 games, 0 up, 0 down, 1 in sync, 0 failed, 0 no-dir

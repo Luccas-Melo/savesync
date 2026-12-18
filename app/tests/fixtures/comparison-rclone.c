@@ -1,0 +1,4 @@
+/* Read-only rclone fixture. Never writes to the simulated remote. */
+#include <windows.h>
+#include <wchar.h>
+int wmain(int argc,wchar_t** argv){wchar_t root[1024],file[2048],marker[1024];const wchar_t* relative;DWORD written;HANDLE h;if(argc!=4||wcscmp(argv[1],L"copyto")||wcsncmp(argv[2],L"test:",5))return 1;if(!GetEnvironmentVariableW(L"SAVESYNC_COMPARE_ROOT",root,1024))return 1;relative=argv[2]+5;while(*relative==L'/'||*relative==L'\\')relative++;if(wcsstr(relative,L".."))return 1;if(_snwprintf_s(file,2048,_TRUNCATE,L"%ls\\%ls",root,relative)<0)return 1;if(!CopyFileW(file,argv[3],FALSE))return GetLastError()==ERROR_FILE_NOT_FOUND||GetLastError()==ERROR_PATH_NOT_FOUND?4:1;if(wcsstr(relative,L"save.zip")&&GetEnvironmentVariableW(L"SAVESYNC_COMPARE_MARKER",marker,1024)){h=CreateFileW(marker,GENERIC_WRITE,0,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);if(h!=INVALID_HANDLE_VALUE){WriteFile(h,"ready",5,&written,NULL);CloseHandle(h);}Sleep(600);}return 0;}

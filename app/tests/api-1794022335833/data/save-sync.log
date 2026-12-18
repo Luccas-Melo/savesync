@@ -1,0 +1,20 @@
+2026-11-07 00:32:15.910 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-07 00:32:15.916 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\save (1 files, 3 bytes)
+2026-11-07 00:32:15.993 [INFO ] v2: test -> revision 1 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-07 00:32:16.020 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 00:32:16.020 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 00:32:16.078 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-07 00:32:16.110 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\save (2 files, 8 bytes)
+2026-11-07 00:32:16.152 [INFO ] v2: test -> revision 2 (2 files, 8 bytes, digest 27a654e745b9)
+2026-11-07 00:32:16.179 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 00:32:16.180 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 00:32:16.250 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-07 00:32:16.251 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-07 00:32:16.418 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\save.savesync-backup-2752-38336171
+2026-11-07 00:32:16.428 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\save (1 files, 3 bytes)
+2026-11-07 00:32:16.473 [INFO ] v2: test -> revision 3 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-07 00:32:16.499 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 00:32:16.684 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\missing-rclone.exe" lsd "test:SaveSync"
+2026-11-07 00:32:16.686 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\missing-rclone.exe" lsf "test:SaveSync" --recursive --files-only --include "/game-*.zip" --include "/game-*-metadata.json" --include "/game-list.json" --include "/v2/**"
+2026-11-07 00:32:16.742 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-07 00:32:16.744 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1794022335833\missing-rclone.exe" lsf "test:SaveSync" --recursive --files-only --include "/game-*.zip" --include "/game-*-metadata.json" --include "/game-list.json" --include "/v2/**"

@@ -1,0 +1,18 @@
+import {useState} from 'react';
+import Icon from './Icon';
+import AgentActivity from './AgentActivity';
+export default function SyncCenter({activity,session,busy,onCancel,onRetry,onConflict,onDismiss,visible=true,onVisibilityChange=()=>{}}) {
+ const [expanded,setExpanded]=useState(true);
+ if(!session&&!activity?.active&&!activity?.recent?.length)return null;
+ if(!visible)return <div className="sync-center-hidden"><button className="btn ghost" onClick={()=>onVisibilityChange(true)}><Icon name="refresh" size={20}/>Mostrar progresso{session?.running||activity?.active?' · em andamento':''}</button>{session?.running&&session.items.some(i=>i.state==='queued')&&<button className="btn ghost" disabled={session.stopping} onClick={onCancel}>{session.stopping?'Aguardando jogo atual…':'Cancelar próximos'}</button>}</div>;
+ if(!session)return activity?.active||activity?.recent?.length?<section className="sync-center" aria-label="Central de sincronização"><div className="sync-center-heading"><h2>Atividade do agente</h2><button className="btn ghost" aria-label="Ocultar progresso" onClick={()=>onVisibilityChange(false)}>Ocultar<Icon name="close" size={20}/></button></div><AgentActivity activity={activity} showRecent /></section>:null;
+ const done=session.items.filter(i=>!['queued','active'].includes(i.state)).length;
+ const labels={queued:'Na fila',active:'Em processamento',success:'Concluído',failed:'Falhou',conflict:'Requer escolha',cancelled:'Cancelado'};
+ return <section className="sync-center" aria-label="Central de sincronização">
+ <div className="sync-center-heading"><div><h2>Central de sincronização</h2><p role="status">{session.running?'Processando saves':session.cancelled?'Fila cancelada':session.items.some(i=>['failed','conflict'].includes(i.state))?'Finalizado com pendências':'Operação concluída'} · {done} de {session.items.length} jogos finalizados</p></div><div className="settings-actions"><button className="btn ghost" aria-label="Ocultar progresso" onClick={()=>onVisibilityChange(false)}>Ocultar</button><button className="btn ghost" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>{expanded?'Recolher':'Expandir'}</button>{session.running&&session.items.some(i=>i.state==='queued')?<button className="btn ghost" disabled={session.stopping} onClick={onCancel}>{session.stopping?'Aguardando jogo atual…':'Cancelar próximos'}</button>:!session.running&&<button className="icon-btn" aria-label="Fechar central de sincronização" onClick={onDismiss}><Icon name="close" size={20}/></button>}</div></div>
+ <AgentActivity activity={activity} />
+ <progress className="sync-total-progress" value={done} max={session.items.length||1} aria-label="Jogos finalizados" />
+ {session.running&&<p className="field-hint">O jogo atual termina com segurança antes de cancelar os próximos. A barra da fila conta jogos; o ZIP em transferência aparece separadamente quando o agente informa os bytes.</p>}
+ {expanded&&<ul className="sync-queue">{session.items.map(item=><li key={item.id}><Icon name={item.state==='active'?'spinner':item.state==='success'?'check':item.state==='failed'||item.state==='conflict'?'alert':'cloud'} size={20}/><div><strong>{item.name}</strong><span>{item.message||(item.state==='queued'?'Aguardando sua vez':item.state==='active'?'Aguarde a conclusão deste jogo':item.state==='cancelled'?'Não iniciado':'')}</span></div><span className="sync-queue-state">{labels[item.state]}</span>{item.state==='failed'&&<button className="btn ghost" disabled={busy} onClick={()=>onRetry(item)}>Tentar novamente</button>}{item.state==='conflict'&&<button className="btn ghost" disabled={busy} onClick={()=>onConflict(item.id)}>Comparar versões</button>}</li>)}</ul>}
+ </section>;
+}

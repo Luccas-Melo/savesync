@@ -1,0 +1,18 @@
+Testes do Google Drive
+
+1. Compile o app normalmente com app/build.bat.
+2. Execute: node app/tests/build-google-drive-tests.cjs
+3. Execute: node app/tests/test-google-drive-mock.cjs
+4. Para a interface, configure SAVESYNC_PLAYWRIGHT_MODULE com o módulo Playwright instalado e execute node app/tests/test-google-drive-api-ui.cjs.
+
+SAVESYNC_TEST_WORKSPACE é opcional e controla a pasta de artefatos; SAVESYNC_DRIVE_TEST_BIN pode indicar os executáveis de teste já compilados.
+
+Os testes usam credenciais fictícias, dados próprios, um servidor HTTP em 127.0.0.1 e executáveis compilados com SS_GDRIVE_TEST. A substituição de endpoints e o navegador simulado só existem nessa compilação de teste. Esses binários não podem ser distribuídos como aplicativo final.
+
+A interface é testada com uma ponte de navegador que simula consentimento e estados de conexão; as operações do backend são verificadas separadamente com o motor completo e o Drive simulado.
+
+O teste real opcional savesync-cli.exe --google-drive-self-test exige uma conta autorizada. Ele cria somente arquivos temporários próprios em SaveSync_Data/Diagnostics e apaga esses arquivos ao concluir. Não sincroniza saves cadastrados nem muda o destino configurado.
+
+Credenciais reais e tokens não devem ser adicionados ao repositório ou ao pacote de release.
+
+Confiabilidade (07/11): execute test-drive-reliability.cjs para retomada, queda abrupta e espelho no servidor; execute test-conflicts.cjs para escolhas locais/nuvem e revisão desatualizada. SAVESYNC_PLAYWRIGHT_MODULE habilita os testes da interface. O benchmark-savesync.cjs usa um helper compilado de fixtures/measure-process.cpp; informe SAVESYNC_PERF_PROBE com o caminho desse executável. As medições são feitas em biblioteca e perfil isolados.

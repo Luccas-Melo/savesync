@@ -1,0 +1,17 @@
+{
+  "pass": [
+    "upload inicial com nomes Unicode",
+    "segunda passada não cria revisão redundante",
+    "download para uma pasta ausente preserva nomes e conteúdo",
+    "mudança com timestamp preservado é enviada",
+    "histórico contém revisão anterior",
+    "restore repõe revisão exata e preserva cópia local",
+    "sync após restore não republica nem desfaz restauração",
+    "dispositivo antigo baixa revisão nova mesmo com timestamp anterior",
+    "exclusão do último arquivo é sincronizada",
+    "revisão inexistente retorna falha sem alterar estado",
+    "falha de destino retorna exit code de erro",
+    "head inválido impede sobrescrever o backup remoto",
+    "ZIP corrompido falha sem substituir a pasta local"
+  ]
+}

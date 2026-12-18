@@ -1,0 +1,4 @@
+{"ts":"2026-11-06T14:59:03.2130047Z","kind":"upload","id":"test","name":"API test","bytes":3}
+{"ts":"2026-11-06T14:59:03.3888829Z","kind":"upload","id":"test","name":"API test","bytes":8}
+{"ts":"2026-11-06T14:59:03.9673609Z","kind":"upload","id":"test","name":"API test","bytes":3}
+{"ts":"2026-11-06T14:59:03.9673609Z","kind":"restore","id":"test","name":"API test","bytes":0}

@@ -1,0 +1,37 @@
+2026-11-07 13:19:42.522 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:42.526 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços (1 files, 17 bytes)
+2026-11-07 13:19:42.544 [INFO ] v2: test -> revision 1 (1 files, 17 bytes, digest f205bfe8baa5)
+2026-11-07 13:19:42.557 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 13:19:42.557 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:42.655 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:42.676 [INFO ] sync: test -> in sync
+2026-11-07 13:19:42.677 [INFO ] sync pass: 1 games, 0 up, 0 down, 1 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:42.852 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:42.866 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços (2 files, 43 bytes)
+2026-11-07 13:19:42.914 [INFO ] v2: test -> revision 2 (2 files, 43 bytes, digest 13dae730638a)
+2026-11-07 13:19:42.939 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 13:19:42.940 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:43.014 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.081 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.104 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços.savesync-backup-13280-3698875
+2026-11-07 13:19:43.122 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços (1 files, 17 bytes)
+2026-11-07 13:19:43.169 [INFO ] v2: test -> revision 3 (1 files, 17 bytes, digest f205bfe8baa5)
+2026-11-07 13:19:43.196 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 13:19:43.267 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.291 [INFO ] sync: test -> in sync
+2026-11-07 13:19:43.291 [INFO ] sync pass: 1 games, 0 up, 0 down, 1 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:43.460 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.474 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços (0 files, 0 bytes)
+2026-11-07 13:19:43.518 [INFO ] v2: test -> revision 4 (0 files, 0 bytes, digest e3b0c44298fc)
+2026-11-07 13:19:43.542 [INFO ] upload: done for test (game-test.zip)
+2026-11-07 13:19:43.542 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:43.735 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.807 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.810 [ERROR] sync: could not prepare the remote destination
+2026-11-07 13:19:43.873 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.895 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços (0 files, 0 bytes)
+2026-11-07 13:19:43.901 [ERROR] upload: refusing to replace unreadable remote head for test
+2026-11-07 13:19:43.901 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir
+2026-11-07 13:19:43.964 [INFO ] SaveSync 0.1.0 starting (device=test-a, games=1)
+2026-11-07 13:19:43.988 [ERROR] unzip: not a valid zip: C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\device-a\tmp\restore.tmp.zip
+2026-11-07 13:19:43.988 [ERROR] restore: staging failed at C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save com espaços.savesync-stage-11180-3699765

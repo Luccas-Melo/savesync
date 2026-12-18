@@ -1,0 +1,53 @@
+.game-manager { width: min(660px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); display: flex; flex-direction: column; overflow: hidden; }
+.game-manager.quick-manager { width: min(1120px, calc(100vw - 32px)); }
+.game-manager-form { display: flex; flex-direction: column; min-height: 0; }
+.game-manager-body { display: flex; min-height: 0; overflow: hidden; }
+.game-queue { flex: 1; min-width: 0; padding: 24px; overflow-y: auto; }
+.game-candidates { width: 300px; flex-shrink: 0; padding: 24px 20px; border-right: 1px solid var(--line); background: var(--surface); overflow-y: auto; }
+.game-fields { display: grid; gap: 18px; }
+.game-field { display: grid; gap: 8px; color: var(--text-2); font-size: 14px; min-width: 0; }
+.game-field label { font-weight: 600; }
+.game-field label span, .game-field small, .game-help { color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.6; }
+.game-manager input:not([type=checkbox]) { width: 100%; min-width: 0; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface-2); color: var(--text); font: inherit; }
+.game-path-input { display: flex; gap: 8px; min-width: 0; }
+.game-path-input input { flex: 1; }
+.game-path-input button { flex-shrink: 0; }
+.game-auto { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-2); }
+.game-auto input { accent-color: var(--accent); width: 16px; height: 16px; }
+.game-form-error { color: var(--error, #ed9696); font-size: 14px; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.game-notice { margin: 0; padding: 12px 24px; color: var(--text-2); font-size: 14px; border-top: 1px solid var(--line); }
+.game-source { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.game-source .btn { padding-inline: 10px; font-size: 14px; }
+.game-candidate-list { padding: 0; margin: 0; list-style: none; }
+.game-candidate-list button { width: 100%; display: grid; text-align: left; gap: 6px; padding: 14px 10px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; border-radius: 8px; }
+.game-candidate-list button:hover { background: var(--surface-2); }
+.game-candidate-list strong, .game-candidate-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; font-size: 14px; }
+.game-candidate-list span { color: var(--muted); font-size: 11px; }
+.game-candidate-list small { color: var(--accent); font-size: 11px; }
+.game-candidate-list button:disabled { opacity: .5; cursor: default; }
+.game-queue-head, .game-row-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.game-queue-head h3 { margin: 0 auto 0 0; font-size: 14px; }
+.game-row-head { justify-content: space-between; color: var(--muted); font-size: 14px; }
+.game-row-head .btn { font-size: 14px; }
+.game-queue-row + .game-queue-row { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.game-queue-empty { padding: 64px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+.game-queue-empty h3 { color: var(--text-2); font-size: 15px; }
+.game-manager .sheet-foot { flex-shrink: 0; gap: 10px; flex-wrap: wrap; }
+.game-manager .sheet-foot .game-help { margin-right: auto; max-width: 240px; }
+.game-manager .autocomplete-menu { position: relative; top: auto; max-height: 210px; margin-top: 6px; }
+@media (max-width: 760px) {
+ .game-manager.quick-manager { max-height: calc(100dvh - 24px); }
+ .game-manager-body { flex-direction: column; overflow-y: auto; }
+ .game-candidates, .game-queue { overflow-y: visible; flex-shrink: 0; }
+ .game-candidates { width: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; }
+ .game-candidate-list { max-height: 180px; overflow-y: auto; }
+ .game-queue { padding: 20px 16px; }
+ .game-path-input { flex-wrap: wrap; }
+ .game-manager .sheet-foot .game-help { max-width: none; width: 100%; }
+}
+
+.analyze-folder { width:100%; justify-content:flex-start; }
+.game-candidate-list .candidate-source { color:var(--accent); font-size:12px; }
+
+/* Compact selection; text remains readable. */
+.game-candidates{width:340px;padding:18px}.game-source{margin:10px 0}.candidate-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;color:var(--muted);font-size:13px}.candidate-tools .btn{padding:8px}.select-all-games{display:flex;padding:12px 4px;border-bottom:1px solid var(--line)}.game-candidate-choice{display:flex;width:100%;padding:12px 8px;box-sizing:border-box;border-radius:8px}.game-candidate-choice:hover,.game-candidate-choice[data-checked=true]{background:var(--surface-2)}.game-candidate-choice .ss-checkbox-label{display:grid;gap:4px}.game-candidate-choice strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game-candidate-choice small{font-size:12px;color:var(--muted)}.scan-details .ss-accordion-heading{font-size:13px!important}.scan-details .ss-accordion-heading>button{padding:8px 0}.game-candidate-list li{border-bottom:1px solid var(--line)}.game-auto .ss-checkbox-box{width:20px;height:20px}.game-queue-head{margin-bottom:14px}.game-queue-row{padding:16px;border:1px solid var(--line);border-radius:12px}.game-queue-row+.game-queue-row{margin-top:14px;padding-top:16px}.game-queue .game-row-head{font-size:13px}.game-manager .sheet-head p{margin-top:6px}@media(max-width:760px){.game-candidates{width:auto}}

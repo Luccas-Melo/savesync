@@ -1,0 +1,25 @@
+2026-11-06 15:45:40.202 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 15:45:40.207 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\save (1 files, 3 bytes)
+2026-11-06 15:45:40.242 [INFO ] v2: test -> revision 1 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-06 15:45:40.558 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 15:45:40.558 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-06 15:45:40.619 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 15:45:40.654 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\save (2 files, 8 bytes)
+2026-11-06 15:45:40.698 [INFO ] v2: test -> revision 2 (2 files, 8 bytes, digest 27a654e745b9)
+2026-11-06 15:45:40.729 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 15:45:40.729 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-06 15:45:40.789 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 15:45:40.789 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-06 15:45:40.960 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\save.savesync-backup-4556-6740718
+2026-11-06 15:45:40.973 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\save (1 files, 3 bytes)
+2026-11-06 15:45:41.017 [INFO ] v2: test -> revision 3 (1 files, 3 bytes, digest 17262a0a7bd1)
+2026-11-06 15:45:41.045 [INFO ] upload: done for test (game-test.zip)
+2026-11-06 15:45:41.215 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" lsd "test:SaveSync"
+2026-11-06 15:45:41.218 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" copyto "test:SaveSync/game-test-metadata.json" "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\data\tmp\read.tmp.json"
+2026-11-06 15:45:41.219 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" copyto "test:SaveSync/game-list.json" "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\data\tmp\read.tmp.json"
+2026-11-06 15:45:41.221 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" copyto "test:SaveSync/v2/test/head.json" "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\data\tmp\v2read.tmp"
+2026-11-06 15:45:41.221 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\save (1 files, 3 bytes)
+2026-11-06 15:45:41.223 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" copyto "test:SaveSync/v2/test/head.json" "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\data\tmp\v2read.tmp"
+2026-11-06 15:45:41.223 [ERROR] upload: refusing to replace unreadable remote head for test
+2026-11-06 15:45:41.280 [INFO ] SaveSync 0.1.0 starting (device=api-test, games=1)
+2026-11-06 15:45:41.283 [ERROR] ss_run: CreateProcess failed (2) for "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\missing-rclone.exe" copyto "test:SaveSync/v2/test/history/index.json" "C:\Users\Luccas\Documents\savesync\app\tests\api-1793990740137\data\tmp\v2read.tmp"

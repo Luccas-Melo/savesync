@@ -1,0 +1,9 @@
+.title-bar { height: 32px; min-height: 32px; width: 100%; flex-shrink: 0; background: var(--surface); color: var(--text-2); display: flex; align-items: center; justify-content: space-between; padding: 0; user-select: none; position: relative; z-index: 30; backdrop-filter: saturate(120%) blur(12px); box-shadow: inset 0 -1px var(--line); }
+.title-bar-drag { display: flex; align-items: center; flex: 1; min-width: 0; height: 100%; padding-left: 14px; touch-action: none; }
+.title-bar-title { font-size: 12px; font-weight: 500; color: var(--muted); pointer-events: none; }
+.title-bar-actions { display: flex; align-items: center; gap: 0; height: 100%; margin-left: auto; flex-shrink: 0; }
+.title-btn { width: 34px; height: 32px; border: 0; padding: 0; border-radius: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.title-btn .icon { stroke-width: 1.6; }
+.title-btn:hover { background: rgb(255 255 255 / 8%); color: var(--text); }
+.title-btn.close:hover { background: #e86868; color: #fff; }
+.title-btn:focus-visible { outline-offset: -3px; }

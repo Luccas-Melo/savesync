@@ -1,0 +1,8 @@
+#include <windows.h>
+#include <mmsystem.h>
+#include <stdio.h>
+#include <wchar.h>
+#pragma comment(lib,"winmm.lib")
+typedef struct {DWORD pid;HWND ui,agent;} State;
+static BOOL CALLBACK find(HWND h,LPARAM ptr){State* s=(State*)ptr;DWORD pid;wchar_t name[100];GetWindowThreadProcessId(h,&pid);if(pid!=s->pid)return TRUE;GetClassNameW(h,name,100);if(!wcscmp(name,L"SaveSyncWebUI"))s->ui=h;if(!wcscmp(name,L"SaveSyncWindowClass"))s->agent=h;return TRUE;}
+int wmain(int argc,wchar_t** argv){if(argc>1&&!wcscmp(argv[1],L"drives")){printf("%lu\n",GetLogicalDrives());return 0;}if(argc>2&&!wcscmp(argv[1],L"audio")){wchar_t cmd[1400],length[80];_snwprintf_s(cmd,1400,_TRUNCATE,L"open \"%ls\" type mpegvideo alias savesync_probe",argv[2]);DWORD error=mciSendStringW(cmd,NULL,0,NULL);if(error){printf("open-error:%lu\n",error);return 2;}error=mciSendStringW(L"status savesync_probe length",length,80,NULL);mciSendStringW(L"close savesync_probe",NULL,0,NULL);if(error)return 3;wprintf(L"%ls\n",length);return 0;}if(argc>2){State s={0};s.pid=wcstoul(argv[2],NULL,10);EnumWindows(find,(LPARAM)&s);for(HWND h=FindWindowExW(HWND_MESSAGE,NULL,L"SaveSyncWindowClass",NULL);h;h=FindWindowExW(HWND_MESSAGE,h,L"SaveSyncWindowClass",NULL)){DWORD pid;GetWindowThreadProcessId(h,&pid);if(pid==s.pid)s.agent=h;}if(!wcscmp(argv[1],L"reopen")){if(!s.agent)return 2;PostMessageW(s.agent,WM_COMMAND,1006,0);return 0;}if(!wcscmp(argv[1],L"close")){if(!s.ui)return 2;PostMessageW(s.ui,WM_CLOSE,0,0);return 0;}printf("{\"window\":%llu,\"visible\":%s,\"agent\":%llu}\n",(unsigned long long)(UINT_PTR)s.ui,s.ui&&IsWindowVisible(s.ui)?"true":"false",(unsigned long long)(UINT_PTR)s.agent);return 0;}return 1;}

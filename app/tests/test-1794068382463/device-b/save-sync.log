@@ -1,0 +1,14 @@
+2026-11-07 13:19:42.733 [INFO ] SaveSync 0.1.0 starting (device=test-b, games=1)
+2026-11-07 13:19:42.754 [INFO ] download: v2 revision 1 -> C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save-b
+2026-11-07 13:19:42.788 [INFO ] download: done for test (rev 1)
+2026-11-07 13:19:42.788 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:43.351 [INFO ] SaveSync 0.1.0 starting (device=test-b, games=1)
+2026-11-07 13:19:43.373 [INFO ] download: v2 revision 3 -> C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save-b
+2026-11-07 13:19:43.383 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save-b.savesync-backup-11116-3699156
+2026-11-07 13:19:43.400 [INFO ] download: done for test (rev 3)
+2026-11-07 13:19:43.401 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-07 13:19:43.612 [INFO ] SaveSync 0.1.0 starting (device=test-b, games=1)
+2026-11-07 13:19:43.641 [INFO ] download: v2 revision 4 -> C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save-b
+2026-11-07 13:19:43.657 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\test-1794068382463\save-b.savesync-backup-8384-3699421
+2026-11-07 13:19:43.673 [INFO ] download: done for test (rev 4)
+2026-11-07 13:19:43.673 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir

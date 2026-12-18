@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "name": "God of War III (SpartanPort)",
+      "metadataName": "God of War III",
+      "source": "SpartanPort",
+      "kind": "pc-port",
+      "executables": [
+        "bin/spartanport-probe.exe",
+        "bin/gow3-probe.exe"
+      ],
+      "config": {
+        "file": "settings.json",
+        "directoryKey": "user_dir",
+        "defaultDirectory": "user"
+      },
+      "savedataSuffix": "savedata",
+      "titleIds": [
+        "CUSA01623",
+        "CUSA01715"
+      ],
+      "documentation": "https://github.com/FelipePrado0/SpartanPort#importing-shadps4-saves"
+    },
+    {
+      "name": "The Legend of Zelda: Majora's Mask (Zelda64Recomp)",
+      "metadataName": "The Legend of Zelda: Majora's Mask",
+      "source": "Zelda64Recomp",
+      "kind": "recompilation",
+      "executables": [
+        "Zelda64Recompiled.exe"
+      ],
+      "savePaths": [
+        "%LOCALAPPDATA%/Zelda64Recompiled/saves"
+      ],
+      "documentation": "https://github.com/Zelda64Recomp/Zelda64Recomp#where-is-the-savefile-stored"
+    },
+    {
+      "name": "The Legend of Zelda: Ocarina of Time (Ship of Harkinian)",
+      "metadataName": "The Legend of Zelda: Ocarina of Time",
+      "source": "Ship of Harkinian",
+      "kind": "pc-port",
+      "executables": [
+        "soh.exe"
+      ],
+      "savePaths": [
+        "Save"
+      ],
+      "labelInstallFolder": true,
+      "documentation": "https://github.com/HarbourMasters/Shipwright"
+    },
+    {
+      "name": "Super Mario Galaxy (Nebula)",
+      "metadataName": "Super Mario Galaxy",
+      "source": "Nebula",
+      "kind": "recompilation",
+      "executables": [
+        "NebulaRuntime.exe"
+      ],
+      "savePaths": [
+        "%LOCALAPPDATA%/Nebula/saves"
+      ],
+      "documentation": "https://github.com/keepvaibin/nebula",
+      "versionedInstallation": {
+        "file": "current.json",
+        "key": "version",
+        "directory": "versions"
+      }
+    },
+    {
+      "name": "Dolphin (GameCube)",
+      "metadataName": "Dolphin",
+      "source": "Dolphin",
+      "kind": "emulator",
+      "executables": [
+        "Dolphin.exe",
+        "DolphinQt2.exe"
+      ],
+      "savePaths": [
+        "User/GC",
+        "%APPDATA%/Dolphin Emulator/GC",
+        "%USERPROFILE%/Documents/Dolphin Emulator/GC"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Dolphin (Wii)",
+      "metadataName": "Dolphin",
+      "source": "Dolphin",
+      "kind": "emulator",
+      "executables": [
+        "Dolphin.exe",
+        "DolphinQt2.exe"
+      ],
+      "savePaths": [
+        "User/Wii",
+        "%APPDATA%/Dolphin Emulator/Wii",
+        "%USERPROFILE%/Documents/Dolphin Emulator/Wii"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "PCSX2",
+      "metadataName": "PCSX2",
+      "source": "PCSX2",
+      "kind": "emulator",
+      "executables": [
+        "pcsx2-qt.exe",
+        "pcsx2.exe",
+        "pcsx2-qtx64.exe",
+        "pcsx2-qtx64-avx2.exe"
+      ],
+      "savePaths": [
+        "memcards",
+        "%USERPROFILE%/Documents/PCSX2/memcards",
+        "%APPDATA%/PCSX2/memcards"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "RPCS3",
+      "metadataName": "RPCS3",
+      "source": "RPCS3",
+      "kind": "emulator",
+      "executables": [
+        "rpcs3.exe"
+      ],
+      "savePaths": [
+        "dev_hdd0/home",
+        "%APPDATA%/rpcs3/dev_hdd0/home"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "RetroArch",
+      "metadataName": "RetroArch",
+      "source": "RetroArch",
+      "kind": "emulator",
+      "executables": [
+        "retroarch.exe"
+      ],
+      "savePaths": [
+        "saves",
+        "%APPDATA%/RetroArch/saves"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "PPSSPP",
+      "metadataName": "PPSSPP",
+      "source": "PPSSPP",
+      "kind": "emulator",
+      "executables": [
+        "PPSSPPWindows64.exe",
+        "PPSSPPWindows.exe",
+        "ppsspp.exe"
+      ],
+      "savePaths": [
+        "memstick/PSP/SAVEDATA",
+        "%USERPROFILE%/Documents/PPSSPP/PSP/SAVEDATA"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "DuckStation",
+      "metadataName": "DuckStation",
+      "source": "DuckStation",
+      "kind": "emulator",
+      "executables": [
+        "duckstation-qt-x64-ReleaseLTCG.exe",
+        "duckstation-qt-x64-Release.exe",
+        "duckstation.exe"
+      ],
+      "savePaths": [
+        "memcards",
+        "%USERPROFILE%/Documents/DuckStation/memcards"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Cemu",
+      "metadataName": "Cemu",
+      "source": "Cemu",
+      "kind": "emulator",
+      "executables": [
+        "Cemu.exe"
+      ],
+      "savePaths": [
+        "mlc01/usr/save",
+        "%APPDATA%/Cemu/mlc01/usr/save"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Ryujinx",
+      "metadataName": "Ryujinx",
+      "source": "Ryujinx",
+      "kind": "emulator",
+      "executables": [
+        "Ryujinx.exe"
+      ],
+      "savePaths": [
+        "portable/bis/user/save",
+        "%APPDATA%/Ryujinx/bis/user/save"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Yuzu",
+      "metadataName": "Yuzu",
+      "source": "Yuzu",
+      "kind": "emulator",
+      "executables": [
+        "yuzu.exe"
+      ],
+      "savePaths": [
+        "user/nand/user/save",
+        "%APPDATA%/yuzu/nand/user/save"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Project64",
+      "metadataName": "Project64",
+      "source": "Project64",
+      "kind": "emulator",
+      "executables": [
+        "Project64.exe"
+      ],
+      "savePaths": [
+        "Save",
+        "%APPDATA%/Project64/Save"
+      ],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Citron",
+      "metadataName": "Citron",
+      "source": "Citron",
+      "kind": "emulator",
+      "executables": [
+        "citron.exe",
+        "Citron.exe"
+      ],
+      "savePaths": [
+        "user/nand/user/save",
+        "nand/user/save",
+        "%APPDATA%/Citron/nand/user/save"
+      ],
+      "labelInstallFolder": true,
+      "detectDataFolder": true
+    },
+    {
+      "name": "Eden",
+      "metadataName": "Eden",
+      "source": "Eden",
+      "kind": "emulator",
+      "executables": [
+        "eden.exe",
+        "Eden.exe"
+      ],
+      "savePaths": [
+        "user/nand/user/save",
+        "nand/user/save",
+        "%APPDATA%/Eden/nand/user/save"
+      ],
+      "labelInstallFolder": true,
+      "detectDataFolder": true
+    },
+    {
+      "name": "Sudachi",
+      "metadataName": "Sudachi",
+      "source": "Sudachi",
+      "kind": "emulator",
+      "executables": [
+        "sudachi.exe",
+        "Sudachi.exe"
+      ],
+      "savePaths": [
+        "user/nand/user/save",
+        "nand/user/save",
+        "%APPDATA%/Sudachi/nand/user/save"
+      ],
+      "labelInstallFolder": true,
+      "detectDataFolder": true
+    },
+    {
+      "name": "Suyu",
+      "metadataName": "Suyu",
+      "source": "Suyu",
+      "kind": "emulator",
+      "executables": [
+        "suyu.exe",
+        "Suyu.exe"
+      ],
+      "savePaths": [
+        "user/nand/user/save",
+        "nand/user/save",
+        "%APPDATA%/Suyu/nand/user/save"
+      ],
+      "labelInstallFolder": true,
+      "detectDataFolder": true
+    },
+    {
+      "name": "Citra",
+      "metadataName": "Citra",
+      "source": "Citra",
+      "kind": "emulator",
+      "executables": [
+        "citra-qt.exe",
+        "citra.exe"
+      ],
+      "savePaths": [],
+      "labelInstallFolder": true
+    },
+    {
+      "name": "Lichii (Fritchii)",
+      "source": "Lichii",
+      "kind": "emulator",
+      "executables": [
+        "lichii.exe"
+      ],
+      "savePaths": [],
+      "labelInstallFolder": true
+    }
+  ]
+}

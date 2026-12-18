@@ -1,0 +1,98 @@
+/* update banner + install modal */
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin: 0 0 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--text);
+}
+.update-banner > .icon { color: var(--accent); flex: none; }
+.update-banner .ub-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.update-banner .ub-text strong { font-size: 14px; font-weight: 600; }
+.update-banner .ub-text span { font-size: 13px; color: var(--muted); }
+.update-banner .ub-actions { display: flex; gap: 8px; flex: none; }
+
+.update-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 60%);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+}
+.update-modal .um-card {
+  width: min(420px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+.update-modal .um-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+.update-modal .um-card h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.update-modal .um-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.update-modal .um-error { color: #ff8b8b; }
+.update-modal .um-bar {
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+.update-modal .um-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 220ms ease;
+}
+.update-modal .um-pct { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.update-manual { position: relative; display: inline-flex; margin: 0 0 14px; }
+.update-manual .sm { min-height: 34px; padding: 6px 12px; font-size: 13px; }
+.update-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 40%);
+  z-index: 60;
+}
+.update-menu button {
+  all: unset;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.update-menu button:hover { background: var(--surface-2); color: var(--text); }

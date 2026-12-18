@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "checks": [
+    "preview and recovery commands require authentication",
+    "preview reports added removed changed and identical files without modifying saves or cloud",
+    "large comparisons keep complete totals while limiting the displayed file list",
+    "orphan cache cleanup ignores unrelated files",
+    "local changes invalidate the one-use confirmation without replacing files",
+    "a newer cloud revision invalidates the preview",
+    "destination or save-path changes invalidate a prepared restoration",
+    "a running game blocks preview confirmed apply and legacy restore",
+    "tampered prepared ZIP is rejected without replacing local data",
+    "path traversal in archived filenames is rejected by preview",
+    "confirmed history restore replaces exactly the folder and preserves its predecessor",
+    "recovery IDs cannot escape the configured game folder",
+    "local recovery preview and apply restore the preserved copy and publish it",
+    "publication failure reports local restoration and keeps the previous folder recoverable",
+    "real UI previews changes before enabling restoration and fits desktop and narrow windows",
+    "real UI exposes local recovery copies and requires another preview"
+  ],
+  "base": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\artifacts\\restoration\\work\\restore-preview-2026-11-08\\test-1794239330350"
+}

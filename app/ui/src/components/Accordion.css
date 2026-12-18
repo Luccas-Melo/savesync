@@ -1,0 +1,15 @@
+.ss-accordion{min-width:0;border-top:1px solid var(--line);grid-column:1;align-self:start}
+.ss-accordion-heading{margin:0!important;font-size:16px!important;font-weight:600}
+.ss-accordion-heading>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border:0;background:none;color:var(--text-2);font:inherit;text-align:left;cursor:pointer;border-radius:6px}
+.ss-accordion-heading>button:hover{color:var(--text)}
+.ss-accordion-heading svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform var(--motion-duration,300ms) cubic-bezier(.2,.75,.25,1)}
+.ss-accordion[data-open=true]>.ss-accordion-heading svg{transform:rotate(180deg)}
+.ss-accordion-grid{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--motion-duration,300ms) cubic-bezier(.2,.75,.25,1),opacity var(--motion-duration,300ms) ease}
+.ss-accordion[data-open=true]>.ss-accordion-grid{grid-template-rows:1fr;opacity:1}
+.ss-accordion-clip{min-height:0;overflow:hidden}.ss-accordion-content{padding:0 0 18px;min-width:0}
+.ss-accordion-content>.details-history,.ss-accordion-content>.history-storage{border:0;padding-top:0;margin:0}
+.ss-accordion-content>.details-history>.section-heading h3,.ss-accordion-content>.history-storage>.section-heading h3{display:none}
+.ss-accordion-content>.details-history>.section-heading:has(>h3:only-child){display:none}
+.ss-accordion-content>.details-options{margin:0}.ss-accordion-content>.details-options>div{display:flex;gap:8px;flex-wrap:wrap}
+:root[data-motion=reduced] .ss-accordion-grid,:root[data-motion=reduced] .ss-accordion-heading svg{transition:none}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) .ss-accordion-grid,:root:not([data-motion=full]) .ss-accordion-heading svg{transition:none}}

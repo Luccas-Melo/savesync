@@ -1,0 +1,61 @@
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/Satoshi-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --bg: #090a0f;
+  --sidebar: #0c0d12;
+  --surface: #101116;
+  --surface-2: #15161c;
+  --surface-3: #1b1d25;
+  --line: rgb(255 255 255 / 6%);
+  --text: #f5f5f7;
+  --text-2: #c3c5cf;
+  --muted: #9295a2;
+  --faint: #767b89;
+  --accent: #55baaf;
+  --accent-hover: #68c5bb;
+  --accent-subtle: rgb(85 186 175 / 6%);
+  --violet: var(--accent);
+  --cyan: #8accc4;
+  --ok: #83b79a;
+  --warn: #c9ad75;
+  --err: #dd9696;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --speed: 180ms;
+  --content-max: 1680px;
+  --font-control: 14px;
+  --font-section: clamp(24px, 2vw, 30px);
+  font: 16px/1.5 "Satoshi", 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2b2d37 transparent; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--text); }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; }
+button, input, select { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button, a, input, select, summary, [tabindex] { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-sm); }
+code { font-family: 'Cascadia Code', ui-monospace, monospace; font-size: .92em; color: var(--text-2); overflow-wrap: anywhere; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #282b35; border: 2px solid transparent; border-radius: 999px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #3a3e49; }
+.icon { flex: none; vertical-align: middle; }
+.icon-spin { animation: ss-icon-spin 1s linear infinite; transform-origin: 50% 50%; transform-box: view-box; }
+@keyframes ss-icon-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+/* animations always enabled */

@@ -1,0 +1,5 @@
+{"ts":"2026-10-30T16:07:59.1554340Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":17}
+{"ts":"2026-10-30T16:08:00.1178627Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":43}
+{"ts":"2026-10-30T16:08:00.5551038Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":17}
+{"ts":"2026-10-30T16:08:00.5561040Z","kind":"restore","id":"test","name":"Teste Unicode","bytes":0}
+{"ts":"2026-10-30T16:08:01.3266496Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":0}

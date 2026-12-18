@@ -1,0 +1,13 @@
+.ss-checkbox{position:relative;display:inline-flex;align-items:center;gap:12px;cursor:pointer;color:var(--text-2);font-size:14px;min-height:24px;min-width:0}
+.ss-checkbox input{position:absolute;width:1px!important;height:1px!important;opacity:0;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.ss-checkbox-box{display:grid;place-items:center;width:20px;height:20px;flex-shrink:0;box-sizing:border-box;border:1px solid var(--muted);border-radius:6px;background:var(--surface-2);transition:background 180ms,border-color 180ms,transform 180ms}
+.ss-checkbox-box svg{width:18px;height:18px;fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 220ms cubic-bezier(.2,.75,.25,1)}
+.ss-checkbox[data-checked=true]>.ss-checkbox-box{background:var(--accent);border-color:var(--accent);animation:ss-check-in 220ms ease-out}
+.ss-checkbox[data-checked=true]>.ss-checkbox-box svg{stroke-dashoffset:0}
+.ss-checkbox:has(input:focus-visible)>.ss-checkbox-box{outline:2px solid var(--accent);outline-offset:4px}
+.ss-checkbox:has(input:disabled){opacity:.5;cursor:default}.ss-checkbox-label{min-width:0}.ss-checkbox:hover:has(input:not(:disabled))>.ss-checkbox-box{border-color:var(--accent)}
+@keyframes ss-check-in{50%{transform:scale(1.14)}}
+:root[data-motion=reduced] .ss-checkbox-box,:root[data-motion=reduced] .ss-checkbox-box svg{animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) .ss-checkbox-box,:root:not([data-motion=full]) .ss-checkbox-box svg{animation:none;transition:none}}
+
+.ss-checkbox input{inset:0;width:100%!important;height:100%!important;clip-path:none;cursor:inherit;z-index:1}

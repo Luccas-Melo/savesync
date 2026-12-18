@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checks": [
+    "Context menu opens on right click and supports arrows and Escape",
+    "Description expands and collapses from three lines in library details",
+    "Full-width remove button opens a safe modal; Escape cancels without closing the drawer or removing the game",
+    "Context-menu removal sends exactly one registration removal after explicit confirmation",
+    "Tray status event navigates back to the library",
+    "Shift selects a visible range of four games",
+    "Select all and clear all affect visible candidates",
+    "Filtered selection retains hidden selections and shows mixed state",
+    "History icon queue stays at three active requests, retries transient failures and skips offscreen games",
+    "Cloud details share expandable description and cancellable removal modal",
+    "All detail sections use the shared accordion in the cloud page",
+    "Library drawer has the same accordion controls and game information",
+    "Compact quick-add remains usable at 700px without horizontal overflow",
+    "Custom checkbox remains operable with keyboard Space",
+    "Accordion respects the reduced-motion preference"
+  ]
+}

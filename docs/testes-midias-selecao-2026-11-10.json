@@ -1,0 +1,32 @@
+{
+  "finished": "2026-11-10T21:44:25.061Z",
+  "interface": [
+    "Shift selects a visible range of four games",
+    "Select all and clear all affect visible candidates",
+    "Filtered selection retains hidden selections and shows mixed state",
+    "History icon queue stays at three active requests, retries transient failures and skips offscreen games",
+    "All detail sections use the shared accordion in the cloud page",
+    "Library drawer has the same accordion controls and game information",
+    "Compact quick-add remains usable at 700px without horizontal overflow",
+    "Custom checkbox remains operable with keyboard Space",
+    "Accordion respects the reduced-motion preference"
+  ],
+  "nintendo": [
+    "switch: correct Nintendo title, description, publisher, cover and background without network lookup",
+    "aces: correct Nintendo title, description, publisher, cover and background without network lookup",
+    "Different titles have different artwork and resolve in under five seconds",
+    "Metadata preference remains respected"
+  ],
+  "regression": [
+    "Friendly titles; no IDs/profile suffixes; read leaves config unchanged",
+    "Editing visible title preserves stored identity and backup ID",
+    "Same title in two profiles; unique internal IDs; idempotence; path duplication rejected",
+    "steam: official Steam icon, 64x64",
+    "switch: official Nintendo eShop icon, 64x64",
+    "aces: official Nintendo eShop icon, 64x64",
+    "Official icon cached for offline use",
+    "Individual game without artwork does not use emulator executable icon",
+    "Promotional banner rejected instead of being used as game icon",
+    "Local game ICON0.PNG supported offline"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "ui": {
+    "ok": true,
+    "checks": [
+      "Context menu opens on right click and supports arrows and Escape",
+      "Description expands and collapses from three lines in library details",
+      "Full-width remove button opens a safe modal; Escape cancels without closing the drawer or removing the game",
+      "Context-menu removal sends exactly one registration removal after explicit confirmation",
+      "Tray status event navigates back to the library",
+      "Shift selects a visible range of four games",
+      "Select all and clear all affect visible candidates",
+      "Filtered selection retains hidden selections and shows mixed state",
+      "History icon queue stays at three active requests, retries transient failures and skips offscreen games",
+      "History icon opens the matching cloud details and has rounded corners",
+      "History game name opens cloud details using keyboard Enter",
+      "Cloud details share expandable description and cancellable removal modal",
+      "All detail sections use the shared accordion in the cloud page",
+      "Library drawer has the same accordion controls and game information",
+      "Compact quick-add remains usable at 700px without horizontal overflow",
+      "Custom checkbox remains operable with keyboard Space",
+      "Accordion respects the reduced-motion preference"
+    ]
+  },
+  "distribution": {
+    "ok": true,
+    "checks": [
+      "Fresh per-user installation verifies and copies all required files",
+      "Corrupted update rejected before replacing the installed version",
+      "Update preserves previous binaries and unrelated user files",
+      "Nonempty unrecognized destination is refused",
+      "Manifest traversal is rejected",
+      "Case-insensitive duplicate paths are rejected",
+      "Missing required component is rejected",
+      "Diagnostics produces a report without local save paths or credentials"
+    ]
+  },
+  "regression": [
+    {
+      "stage": "test-import-zip.cjs",
+      "current": true,
+      "groups": 10,
+      "status": "passed"
+    },
+    {
+      "stage": "test-security.cjs",
+      "current": true,
+      "groups": 41,
+      "status": "passed"
+    },
+    {
+      "stage": "test-restore-preview.cjs",
+      "current": true,
+      "groups": 16,
+      "status": "passed"
+    },
+    {
+      "stage": "test-offline-recovery.cjs",
+      "current": true,
+      "groups": 13,
+      "status": "passed"
+    },
+    {
+      "stage": "test-history-cleanup.cjs",
+      "current": true,
+      "groups": 12,
+      "status": "passed"
+    },
+    {
+      "stage": "test-ux-expansion.cjs",
+      "current": true,
+      "groups": 13,
+      "status": "passed"
+    },
+    {
+      "stage": "test-conflict-comparison.cjs",
+      "current": true,
+      "groups": 12,
+      "status": "passed"
+    },
+    {
+      "stage": "test-api.cjs",
+      "current": true,
+      "groups": 0,
+      "status": "passed"
+    },
+    {
+      "stage": "build-google-drive-tests.cjs",
+      "current": true,
+      "groups": 0,
+      "status": "passed"
+    },
+    {
+      "stage": "test-drive-reliability.cjs",
+      "current": true,
+      "groups": 0,
+      "status": "passed"
+    }
+  ]
+}

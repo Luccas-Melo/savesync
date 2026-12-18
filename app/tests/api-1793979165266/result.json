@@ -1,0 +1,4 @@
+{
+  "pass": [],
+  "error": "Existing SaveSync pipe: refusing to alter another agent"
+}

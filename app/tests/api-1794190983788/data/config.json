@@ -1,0 +1,11 @@
+{
+  "device_id": "api-test",
+  "interval_sec": 120,
+  "transport": "folder",
+  "remote_path": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\api-1794190983788\\cloud",
+  "rclone_remote": "test:SaveSync",
+  "rclone_path": "",
+  "games": [
+    { "id": "test", "name": "API test", "path": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\api-1794190983788\\save", "exe": "", "steam_id": 0, "auto": false }
+  ]
+}

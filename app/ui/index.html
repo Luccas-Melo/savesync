@@ -1,0 +1,22 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SaveSync</title>
+    <link rel="preload" href="/brand-mark.png" as="image" />
+    <style>
+      .boot-screen { position: fixed; inset: 0; display: grid; place-items: center; background: #090a0f; }
+      .boot-logo-stage { width:88px; height:88px; perspective:360px; transform:translateY(16px); }
+      .boot-screen img { width:88px; height:88px; object-fit:contain; animation:ss-boot-flip 4.2s cubic-bezier(.4,0,.2,1) infinite; }
+      .boot-spinner { position:absolute; left:calc(50% - 10px); top:calc(50% + 80px); width:20px; height:20px; border:2px solid #55baaf33; border-top-color:#55baaf; border-radius:50%; animation:ss-boot-spin 1s linear infinite; }
+      @keyframes ss-boot-flip { 0% {transform:rotateY(0deg)} 45%,100% {transform:rotateY(360deg)} }
+      @keyframes ss-boot-spin { to {transform:rotate(360deg)} }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot-screen" role="status" aria-label="Carregando SaveSync"><div class="boot-logo-stage"><img src="/brand-mark.png" alt="SaveSync" fetchpriority="high" /></div><span class="boot-spinner" aria-hidden="true"></span></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

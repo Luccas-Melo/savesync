@@ -1,0 +1,4 @@
+2026-11-06 14:56:26.527 [INFO ] SaveSync 0.1.0 starting (device=test-b, games=1)
+2026-11-06 14:56:26.659 [INFO ] download: v2 revision 1 -> C:\Users\Luccas\Documents\savesync\app\tests\test-1793987776965\save-b
+2026-11-06 14:56:28.469 [INFO ] download: done for test (rev 1)
+2026-11-06 14:56:28.469 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir

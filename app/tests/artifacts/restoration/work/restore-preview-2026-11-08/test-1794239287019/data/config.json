@@ -1,0 +1,11 @@
+{
+  "device_id": "restore-test",
+  "interval_sec": 86400,
+  "transport": "folder",
+  "remote_path": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\artifacts\\restoration\\work\\restore-preview-2026-11-08\\test-1794239287019\\cloud",
+  "rclone_remote": "",
+  "rclone_path": "",
+  "games": [
+    { "id": "test", "name": "Teste de restauração", "path": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\artifacts\\restoration\\work\\restore-preview-2026-11-08\\test-1794239287019\\save", "exe": "", "steam_id": 0, "auto": false }
+  ]
+}

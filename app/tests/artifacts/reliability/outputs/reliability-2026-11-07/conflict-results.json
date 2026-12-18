@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checks": [
+    "automatic conflict preserves both versions and all remote objects",
+    "generic force upload and download cannot bypass a conflict",
+    "stale explicit choice is rejected without changes",
+    "local choice archives the cloud version before publishing",
+    "cloud choice preserves local work in a recoverable ZIP",
+    "an empty first-use folder downloads without a false conflict copy",
+    "unknown local baseline cannot overwrite an existing cloud save",
+    "failed local recovery copy prevents cloud replacement",
+    "explicit history restore still republishes a new revision",
+    "missing published payload cannot silently fall back to an older mirror"
+  ],
+  "base": "C:\\Users\\Luccas\\Documents\\savesync\\app\\tests\\artifacts\\reliability\\work\\reliability-2026-11-07\\conflicts-1794239284358"
+}

@@ -1,0 +1,13 @@
+{
+  "pass": [
+    "ping sem token e rejeição de token inválido",
+    "list autenticado e histórico real",
+    "restore aceita revisão numérica e substitui exatamente a pasta",
+    "restore inexistente comunica erro",
+    "auto-sync persiste preferência",
+    "configuração inválida não sobrescreve arquivo",
+    "configuração válida e teste de destino",
+    "rclone ausente retorna falha de conexão e sync",
+    "CLI api-call retorna exit code de erro quando API rejeita"
+  ]
+}

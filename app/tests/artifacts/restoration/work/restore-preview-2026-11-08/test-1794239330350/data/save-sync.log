@@ -1,0 +1,42 @@
+2026-11-09 12:48:50.417 [INFO ] SaveSync 0.1.0 starting (device=restore-test, games=1)
+2026-11-09 12:48:50.423 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 16 bytes)
+2026-11-09 12:48:50.487 [INFO ] v2: test -> revision 1 (3 files, 16 bytes, digest 1352658dfa52)
+2026-11-09 12:48:50.501 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:50.501 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:50.565 [INFO ] SaveSync 0.1.0 starting (device=restore-test, games=1)
+2026-11-09 12:48:50.612 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 18 bytes)
+2026-11-09 12:48:50.658 [INFO ] v2: test -> revision 2 (3 files, 18 bytes, digest ed89c84b3995)
+2026-11-09 12:48:50.687 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:50.688 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:50.902 [INFO ] SaveSync 0.1.0 starting (device=restore-test, games=1)
+2026-11-09 12:48:50.903 [INFO ] api: named pipe listening on \\.\pipe\savesync
+2026-11-09 12:48:51.483 [INFO ] SaveSync 0.1.0 starting (device=restore-test, games=1)
+2026-11-09 12:48:51.496 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 18 bytes)
+2026-11-09 12:48:51.548 [INFO ] v2: test -> revision 3 (3 files, 18 bytes, digest ed89c84b3995)
+2026-11-09 12:48:51.566 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:51.566 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:51.847 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save.savesync-backup-16704-54887625
+2026-11-09 12:48:51.871 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 16 bytes)
+2026-11-09 12:48:51.923 [INFO ] v2: test -> revision 4 (3 files, 16 bytes, digest 1352658dfa52)
+2026-11-09 12:48:51.954 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:52.023 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save.savesync-backup-16704-54887796
+2026-11-09 12:48:52.050 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 18 bytes)
+2026-11-09 12:48:52.173 [INFO ] v2: test -> revision 5 (3 files, 18 bytes, digest ed89c84b3995)
+2026-11-09 12:48:52.208 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:52.266 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save.savesync-backup-16704-54888046
+2026-11-09 12:48:52.288 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 16 bytes)
+2026-11-09 12:48:52.314 [ERROR] upload: v2 transfer failed for test
+2026-11-09 12:48:52.314 [ERROR] restore: preview applied locally but publication failed; previous folder preserved
+2026-11-09 12:48:52.373 [INFO ] SaveSync 0.1.0 starting (device=restore-test, games=1)
+2026-11-09 12:48:52.387 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 16 bytes)
+2026-11-09 12:48:52.448 [INFO ] v2: test -> revision 6 (3 files, 16 bytes, digest 1352658dfa52)
+2026-11-09 12:48:52.477 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:52.477 [INFO ] sync pass: 1 games, 1 up, 0 down, 0 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:52.534 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save.savesync-backup-16704-54888312
+2026-11-09 12:48:52.559 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 18 bytes)
+2026-11-09 12:48:52.608 [INFO ] v2: test -> revision 7 (3 files, 18 bytes, digest ed89c84b3995)
+2026-11-09 12:48:52.634 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:54.977 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save.savesync-backup-16704-54890750
+2026-11-09 12:48:54.993 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\restoration\work\restore-preview-2026-11-08\test-1794239330350\save (3 files, 16 bytes)
+2026-11-09 12:48:55.043 [INFO ] v2: test -> revision 8 (3 files, 16 bytes, digest 1352658dfa52)
+2026-11-09 12:48:55.073 [INFO ] upload: done for test (game-test.zip)

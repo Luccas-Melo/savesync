@@ -1,0 +1,21 @@
+2026-11-09 12:48:06.316 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.348 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir
+2026-11-09 12:48:06.417 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.446 [ERROR] zip: cannot create C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\data\conflicts\test-20261109-124806-2396-1.zip
+2026-11-09 12:48:06.502 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.524 [ERROR] v2: test had local changes - parked at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\data\conflicts\test-20261109-124806-10224-1.zip before pulling rev 4
+2026-11-09 12:48:06.524 [INFO ] notify: test tinha alteracoes locais; copia guardada em conflicts.
+2026-11-09 12:48:06.526 [INFO ] download: v2 revision 4 -> C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\save
+2026-11-09 12:48:06.536 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\save.savesync-backup-10224-54842312
+2026-11-09 12:48:06.542 [INFO ] download: done for test (rev 4)
+2026-11-09 12:48:06.606 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.632 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\save.savesync-backup-9772-54842406
+2026-11-09 12:48:06.644 [INFO ] upload: compressing C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\c\save (1 files, 8 bytes)
+2026-11-09 12:48:06.696 [INFO ] v2: test -> revision 5 (1 files, 8 bytes, digest bdd99a5e0679)
+2026-11-09 12:48:06.716 [INFO ] upload: done for test (game-test.zip)
+2026-11-09 12:48:06.786 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.808 [INFO ] sync: test -> in sync
+2026-11-09 12:48:06.808 [INFO ] sync pass: 1 games, 0 up, 0 down, 1 in sync, 0 failed, 0 no-dir
+2026-11-09 12:48:06.886 [INFO ] SaveSync 0.1.0 starting (device=device-c, games=1)
+2026-11-09 12:48:06.905 [ERROR] download: published v2 payload missing for test; refusing a stale mirror
+2026-11-09 12:48:06.905 [INFO ] sync pass: 1 games, 0 up, 0 down, 0 in sync, 1 failed, 0 no-dir

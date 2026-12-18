@@ -1,0 +1,5 @@
+2026-11-09 12:48:06.211 [INFO ] SaveSync 0.1.0 starting (device=device-d, games=1)
+2026-11-09 12:48:06.234 [INFO ] download: v2 revision 4 -> C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\d\save
+2026-11-09 12:48:06.246 [INFO ] restore: previous local directory preserved at C:\Users\Luccas\Documents\savesync\app\tests\artifacts\reliability\work\reliability-2026-11-07\conflicts-1794239284358\d\save.savesync-backup-16416-54842015
+2026-11-09 12:48:06.254 [INFO ] download: done for test (rev 4)
+2026-11-09 12:48:06.254 [INFO ] sync pass: 1 games, 0 up, 1 down, 0 in sync, 0 failed, 0 no-dir

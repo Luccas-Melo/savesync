@@ -1,0 +1,4 @@
+{"ts":"2026-11-09T15:48:04.4954819Z","kind":"upload","id":"test","name":"Conflito de teste","bytes":8}
+{"ts":"2026-11-09T15:48:04.7950023Z","kind":"upload","id":"test","name":"Conflito de teste","bytes":15}
+{"ts":"2026-11-09T15:48:05.6681528Z","kind":"download","id":"test","name":"Conflito de teste","bytes":14}
+{"ts":"2026-11-09T15:48:05.8471449Z","kind":"upload","id":"test","name":"Conflito de teste","bytes":15}

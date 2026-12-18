@@ -1,0 +1,24 @@
+# build outputs
+app/build/
+app/ui/dist/
+app/ui/node_modules/
+release/
+*.zip
+*.obj
+*.pdb
+*.ilk
+*.exp
+
+# scratch / analysis
+out/
+_analysis/
+_iconpack/
+_iconpack2/
+_test/
+_work/
+
+# editors / os
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,12 @@
+.personal-port-form {display:grid;gap:16px;min-width:0;}
+.personal-port-form .game-field {min-width:0;display:grid;gap:8px;}
+.personal-port-form .game-field>label {font-size:15px;color:var(--text-2);}
+.personal-port-form .game-field>input {min-width:0;width:100%;min-height:42px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text);font:inherit;}
+.personal-port-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.personal-port-actions>span {font-size:14px;color:var(--text-2);}
+.personal-port-list {list-style:none;padding:0;margin:0;}
+.personal-port-list li {display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+.personal-port-info {display:grid;gap:6px;min-width:0;flex:1;}
+.personal-port-info strong {font-size:16px;overflow-wrap:anywhere;}
+.personal-port-info span {font-size:14px;color:var(--text-2);overflow-wrap:anywhere;}
+@media(max-width:760px){.personal-port-list li{flex-direction:column;}.personal-ports .detection-root-input{flex-wrap:wrap;}.personal-ports .detection-root-input input{flex-basis:100%;width:100%;}}

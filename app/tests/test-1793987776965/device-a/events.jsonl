@@ -1,0 +1,4 @@
+{"ts":"2026-11-06T17:56:25.9547309Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":17}
+{"ts":"2026-11-06T17:56:32.3112394Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":43}
+{"ts":"2026-11-06T17:56:37.0062241Z","kind":"upload","id":"test","name":"Teste Unicode","bytes":17}
+{"ts":"2026-11-06T17:56:37.0072342Z","kind":"restore","id":"test","name":"Teste Unicode","bytes":0}
