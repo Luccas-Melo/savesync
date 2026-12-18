@@ -192,7 +192,81 @@ int     update_check(const wchar_t* current, UpdateInfo* out) {
     return 1;
 }
 
-/* ---------- download (background thread) ---------- */
+/* ---------- download (background thread, follows redirects) ---------- */
+static int http_download_to(const wchar_t* start_url, const wchar_t* outpath,
+                            double* progress_out, wchar_t* err, int cch) {
+    wchar_t url[2048];
+    wcsncpy_s(url, _countof(url), start_url, _TRUNCATE);
+    *progress_out = 0.0;
+    for (int hop = 0; hop < 8; hop++) {
+        URL_COMPONENTS parts;
+        ZeroMemory(&parts, sizeof(parts));
+        parts.dwStructSize = sizeof(parts);
+        parts.dwHostNameLength = (DWORD)-1;
+        parts.dwUrlPathLength = (DWORD)-1;
+        parts.dwExtraInfoLength = (DWORD)-1;
+        if (!WinHttpCrackUrl(url, 0, 0, &parts)) {
+            swprintf_s(err, cch, L"URL de download inválida.");
+            return 0;
+        }
+        wchar_t host[256] = { 0 }, path[2048] = { 0 };
+        wcsncpy_s(host, _countof(host), parts.lpszHostName, parts.dwHostNameLength);
+        wcsncpy_s(path, _countof(path), parts.lpszUrlPath, parts.dwUrlPathLength);
+        if (parts.dwExtraInfoLength) wcsncat_s(path, _countof(path), parts.lpszExtraInfo, parts.dwExtraInfoLength);
+
+        HINTERNET session = WinHttpOpen(L"SaveSync/0.1", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
+        if (!session) { swprintf_s(err, cch, L"Falha ao iniciar a conexão."); return 0; }
+        WinHttpSetTimeouts(session, 5000, 10000, 30000, 300000);
+        HINTERNET conn = session ? WinHttpConnect(session, host, parts.nPort, 0) : NULL;
+        HINTERNET req = conn ? WinHttpOpenRequest(conn, L"GET", path, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, parts.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0) : NULL;
+        int ok = 0;
+        if (req && WinHttpSendRequest(req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+            WinHttpReceiveResponse(req, NULL)) {
+            DWORD status = 0, sz = sizeof(DWORD);
+            WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, (LPVOID*)&status, &sz, WINHTTP_NO_HEADER_INDEX);
+            if (status == 301 || status == 302 || status == 303 || status == 307 || status == 308) {
+                wchar_t loc[2048] = { 0 };
+                DWORD lsz = sizeof(loc);
+                if (WinHttpQueryHeaders(req, WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX, (LPVOID)loc, &lsz, WINHTTP_NO_HEADER_INDEX) && loc[0]) {
+                    WinHttpCloseHandle(req); WinHttpCloseHandle(conn); WinHttpCloseHandle(session);
+                    wcsncpy_s(url, _countof(url), loc, _TRUNCATE);
+                    continue; // segue o redirecionamento (GitHub -> release-assets)
+                }
+                WinHttpCloseHandle(req); WinHttpCloseHandle(conn); WinHttpCloseHandle(session);
+                swprintf_s(err, cch, L"Redirecionamento sem destino.");
+                return 0;
+            }
+            if (status == 200) {
+                DWORD total = 0;
+                WinHttpQueryHeaders(req, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, (LPVOID*)&total, &sz, WINHTTP_NO_HEADER_INDEX);
+                FILE* f = _wfopen(outpath, L"wb");
+                if (f) {
+                    char chunk[65536]; DWORD got = 0; double received = 0; int good = 1;
+                    while (WinHttpReadData(req, chunk, sizeof(chunk), &got) && got) {
+                        if (fwrite(chunk, 1, got, f) != got) { good = 0; break; }
+                        received += got;
+                        if (progress_out) *progress_out = total ? (double)received / (double)total : 0.0;
+                    }
+                    if (ferror(f)) good = 0;
+                    fclose(f); f = NULL;
+                    ok = good;
+                }
+            }
+            WinHttpCloseHandle(req); WinHttpCloseHandle(conn); WinHttpCloseHandle(session);
+            if (ok) { if (progress_out) *progress_out = 1.0; return 1; }
+            swprintf_s(err, cch, L"O servidor respondeu com o código %lu.", status);
+            return 0;
+        }
+        if (req) WinHttpCloseHandle(req);
+        if (conn) WinHttpCloseHandle(conn);
+        WinHttpCloseHandle(session);
+        swprintf_s(err, cch, L"Falha de conexão ao baixar a atualização.");
+        return 0;
+    }
+    swprintf_s(err, cch, L"Muitos redirecionamentos ao baixar a atualização.");
+    return 0;
+}
+
 static DWORD WINAPI download_thread(void* arg) {
     (void)arg;
     AcquireSRWLockExclusive(&g_lock);
@@ -206,60 +280,20 @@ static DWORD WINAPI download_thread(void* arg) {
     ss_temp_file(L"SaveSync-update.zip", zip, _countof(zip));
     DeleteFileW(zip);
 
-    URL_COMPONENTS parts;
-    ZeroMemory(&parts, sizeof(parts));
-    parts.dwStructSize = sizeof(parts);
-    parts.dwHostNameLength = (DWORD)-1;
-    parts.dwUrlPathLength = (DWORD)-1;
-    parts.dwExtraInfoLength = (DWORD)-1;
-    HINTERNET session = NULL, conn = NULL, req = NULL;
-    FILE* f = NULL;
-    int ok = 0;
-    DWORD total_size = 0, received = 0;
-    wchar_t host[256] = { 0 }, path[2048] = { 0 };
-    if (WinHttpCrackUrl(g_download_url, 0, 0, &parts)) {
-        wcsncpy_s(host, _countof(host), parts.lpszHostName, parts.dwHostNameLength);
-        wcsncpy_s(path, _countof(path), parts.lpszUrlPath, parts.dwUrlPathLength);
-        if (parts.dwExtraInfoLength) wcsncat_s(path, _countof(path), parts.lpszExtraInfo, parts.dwExtraInfoLength);
-        session = WinHttpOpen(L"SaveSync/0.1", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, NULL, NULL, 0);
-        if (session) WinHttpSetTimeouts(session, 5000, 10000, 30000, 300000);
-        conn = session ? WinHttpConnect(session, host, parts.nPort, 0) : NULL;
-        req = conn ? WinHttpOpenRequest(conn, L"GET", path, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE) : NULL;
-        if (req) {
-            DWORD redirects = 0;
-            WinHttpSetOption(req, WINHTTP_OPTION_REDIRECT_POLICY, &redirects, sizeof(redirects));
-            if (WinHttpSendRequest(req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
-                WinHttpReceiveResponse(req, NULL)) {
-                DWORD size = sizeof(DWORD);
-                WinHttpQueryHeaders(req, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, (LPVOID*)&total_size, &size, WINHTTP_NO_HEADER_INDEX);
-                f = _wfopen(zip, L"wb");
-                if (f) {
-                    char chunk[65536];
-                    DWORD got = 0;
-                    while (WinHttpReadData(req, chunk, sizeof(chunk), &got) && got) {
-                        if (fwrite(chunk, 1, got, f) != got) break;
-                        received += got;
-                        AcquireSRWLockExclusive(&g_lock);
-                        g_state.progress = total_size ? (double)received / (double)total_size : 0;
-                        ReleaseSRWLockExclusive(&g_lock);
-                    }
-                    ok = !ferror(f);
-                    fclose(f); f = NULL;
-                }
-            }
-        }
-    }
-    if (req) WinHttpCloseHandle(req);
-    if (conn) WinHttpCloseHandle(conn);
-    if (session) WinHttpCloseHandle(session);
+    double progress = 0;
+    wchar_t err[512] = { 0 };
+    int ok = http_download_to(g_download_url, zip, &progress, err, _countof(err));
+
+    WIN32_FILE_ATTRIBUTE_DATA fad;
+    int nonempty = GetFileAttributesExW(zip, GetFileExInfoStandard, &fad) && fad.nFileSizeLow > 0;
 
     AcquireSRWLockExclusive(&g_lock);
-    if (ok && ss_file_exists(zip)) {
+    if (ok && nonempty) {
         wcsncpy_s(g_state.path, _countof(g_state.path), zip, _TRUNCATE);
         g_state.state = 3;
         g_state.progress = 1;
     } else {
-        swprintf_s(g_state.error, _countof(g_state.error), L"O download não foi concluído.");
+        swprintf_s(g_state.error, _countof(g_state.error), L"%ls", err[0] ? err : L"O download não foi concluído.");
         g_state.state = 4;
     }
     ReleaseSRWLockExclusive(&g_lock);

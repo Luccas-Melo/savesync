@@ -25,7 +25,7 @@
 #include "preferences.h"
 #include "update.h"
 
-#define SS_VERSION_CURRENT L"0.1.0"
+#define SS_VERSION_CURRENT L"0.1.2"
 
 /* pending update info returned by "update-check" and used by "update-start" */
 static UpdateInfo g_pending;
@@ -301,6 +301,70 @@ static void sb_library(SB* out, const Config* c, int full) {
                   autostart_enabled() ? "true" : "false");
 }
 
+#include <string.h>
+#include <stdlib.h>
+#include "util.h"
+
+/* ---------- inspection cache: skip the expensive rescan/hash + cloud head when nothing changed ---------- */
+#define INSPECT_TTL_100NS (12LL * 3600 * 10000000LL) /* 12h */
+
+static long long inspect_now_100ns(void) {
+    FILETIME ft; GetSystemTimeAsFileTime(&ft);
+    return ((long long)ft.dwHighDateTime << 32) | (long long)ft.dwLowDateTime;
+}
+
+static int inspect_cache_path(const wchar_t* id, wchar_t* out, int cch) {
+    wchar_t base[SS_PATH_MAX], dir[SS_PATH_MAX];
+    ss_data_dir(base, _countof(base));
+    swprintf_s(dir, _countof(dir), L"%ls\\inspect-cache", base);
+    ss_ensure_dir(dir);
+    return swprintf_s(out, cch, L"%ls\\%ls.json", dir, id) > 0;
+}
+
+/* Returns 1 and appends the cached full response to `out` when the local cheap
+   signature matches and the entry is fresh. Otherwise 0 (caller does full inspect). */
+static int inspect_cache_load(const wchar_t* path, const wchar_t* cur_sig, SB* out) {
+    FILE* f = _wfopen(path, L"rb");
+    if (!f) return 0;
+    if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return 0; }
+    long len = ftell(f);
+    if (len <= 0 || len > 4 * 1024 * 1024) { fclose(f); return 0; }
+    rewind(f);
+    char* buf = (char*)malloc((size_t)len + 1);
+    if (!buf) { fclose(f); return 0; }
+    size_t rd = fread(buf, 1, (size_t)len, f);
+    fclose(f);
+    buf[rd] = 0;
+    int ok = 0;
+    char* sig_line = strstr(buf, "\nSIG ");
+    char* ts_line = strstr(buf, "\nTS ");
+    char* resp_line = strstr(buf, "\nRESP ");
+    if (sig_line && ts_line && resp_line && ts_line < resp_line) {
+        wchar_t cached_sig[160] = { 0 };
+        char* s = sig_line + 5;
+        char* nl = strchr(s, '\n');
+        size_t sn = nl ? (size_t)(nl - s) : strlen(s);
+        if (sn >= 159) sn = 159;
+        for (size_t i = 0; i < sn; i++) cached_sig[i] = (wchar_t)s[i];
+        cached_sig[sn] = 0;
+        long long cts = strtoll(ts_line + 4, NULL, 10);
+        if (wcscmp(cached_sig, cur_sig) == 0 && inspect_now_100ns() - cts < INSPECT_TTL_100NS) {
+            sb_puts(out, resp_line + 6);
+            ok = 1;
+        }
+    }
+    free(buf);
+    return ok;
+}
+
+static void inspect_cache_save(const wchar_t* path, const wchar_t* sig, long long ts, const char* resp, int resp_len) {
+    FILE* f = _wfopen(path, L"wb");
+    if (!f) return;
+    fprintf(f, "v1\nSIG %ls\nTS %lld\nRESP ", sig, ts);
+    if (resp_len > 0) fwrite(resp, 1, (size_t)resp_len, f);
+    fclose(f);
+}
+
 static void api_presentation(const Json* request, const char* command, SB* out) {
     char token[128] = {0}, id[64] = {0};
     int root = json_root(request), index;
@@ -311,43 +375,60 @@ static void api_presentation(const Json* request, const char* command, SB* out) 
     if (!config || !presentation_config(config)) { free(config); sb_puts(out, "{\"ok\":false,\"error\":\"cannot read config\"}"); return; }
     if (!_stricmp(command, "library")) sb_library(out, config, 0);
     else {
-        ScanResult scan; GameMeta meta; SyncStatus status;
-        int base = 0, after_base = 0, has_base, hash_ok = 0,remote_revision=0,remote_checked=0;
-        char hash[65] = {0}, after_hash[65] = {0};
-        V2Manifest manifest; HANDLE lock;
-        memset(&manifest, 0, sizeof(manifest));
-        json_str(request, json_get(request, root, "id"), id, sizeof(id));
-        index = cfg_find_game(config, id);
-        if (index < 0) { free(config); sb_puts(out, "{\"ok\":false,\"error\":\"unknown id\"}"); return; }
-        /* Expensive local IO is read-only and runs outside the engine mutex.
-         * A user can sync or use the window while a large save is inspected. */
-        has_base = v2_state_read(id, &base, hash, sizeof(hash)) && hash[0];
-        scan_dir(config->games[index].path, &scan);
-        if (has_base && scan.dir_exists) hash_ok = v2_scan(config->games[index].path, &manifest);
-        lock = ss_engine_acquire();
-        if (!lock) sb_puts(out, "{\"ok\":false,\"error\":\"agent busy\"}");
-        else {
-            V2Head head; memset(&head,0,sizeof(head));
-            if (!state_read_meta(config, id, &meta)) memset(&meta, 0, sizeof(meta));
-            status = sync_decide(&scan, &config->games[index], &meta);
-            if (has_base && scan.dir_exists&&!recovery_pending(id)) {
-                if (!hash_ok || !v2_state_read(id, &after_base, after_hash, sizeof(after_hash)) || after_base != base || strcmp(hash, after_hash)) status = SYNC_UNKNOWN;
-                else if (v2_head_read(config, id, &head) == 1) {
-                    remote_revision=head.revision;
-                    if (strcmp(manifest.digest, hash)) status = head.revision!=base?SYNC_CONFLICT:SYNC_NEEDS_UPLOAD;
-                    else if (head.revision != base) status = SYNC_NEEDS_DOWNLOAD;
-                    else status = SYNC_IN_SYNC;
-                }
+            ScanResult scan; GameMeta meta; SyncStatus status;
+            int base = 0, after_base = 0, has_base, hash_ok = 0,remote_revision=0,remote_checked=0;
+            char hash[65] = { 0 }, after_hash[65] = { 0 };
+            V2Manifest manifest; HANDLE lock;
+            memset(&manifest, 0, sizeof(manifest));
+            json_str(request, json_get(request, root, "id"), id, sizeof(id));
+            index = cfg_find_game(config, id);
+            if (index < 0) { free(config); sb_puts(out, "{\"ok\":false,\"error\":\"unknown id\"}"); return; }
+            char forcev[8] = { 0 };
+            json_str(request, json_get(request, root, "force"), forcev, sizeof(forcev));
+            int force = (forcev[0] == '1' || _stricmp(forcev, "true") == 0);
+            /* Expensive local IO is read-only and runs outside the engine mutex.
+             * A user can sync or use the window while a large save is inspected. */
+            has_base = v2_state_read(id, &base, hash, sizeof(hash)) && hash[0];
+            scan_dir(config->games[index].path, &scan);
+            /* Cheap local signature: file count + size + latest write (+ existence). */
+            wchar_t cur_sig[160];
+            swprintf_s(cur_sig, _countof(cur_sig), L"%d:%lld:%lu:%lu:%d",
+                scan.file_count, scan.bytes, scan.latest_write.dwLowDateTime, scan.latest_write.dwHighDateTime, scan.dir_exists ? 1 : 0);
+            wchar_t wid[64];
+            MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, id, -1, wid, _countof(wid));
+            wchar_t cpath[SS_PATH_MAX];
+            int have_cache = inspect_cache_path(wid, cpath, _countof(cpath));
+            if (!force && have_cache && inspect_cache_load(cpath, cur_sig, out)) {
+                v2_free(&manifest);
+                free(config);
+                return;
             }
-            if(!has_base&&!recovery_pending(id)){int rc=v2_head_read(config,id,&head);if(rc<0)status=SYNC_UNKNOWN;else if(head.exists){remote_revision=head.revision;if(scan.dir_exists)status=scan.file_count>0?SYNC_CONFLICT:SYNC_NEEDS_DOWNLOAD;}}
-            if(recovery_pending(id)){V2Head checked;int rc=v2_head_read(config,id,&checked);remote_checked=rc>=0;remote_revision=rc==1?checked.revision:0;memset(&head,0,sizeof(head));if(rc==1)head=checked;status=SYNC_CONFLICT;}
-            sb_puts(out, "{\"ok\":true,\"game\":");
-            sb_game_data(out, &config->games[index], index, &scan, &meta, status,remote_revision,remote_revision>0?&head:NULL,remote_checked||remote_revision>0);
-            sb_putc(out, '}');
-            ss_engine_release(lock);
+            if (has_base && scan.dir_exists) hash_ok = v2_scan(config->games[index].path, &manifest);
+            lock = ss_engine_acquire();
+            if (!lock) sb_puts(out, "{\"ok\":false,\"error\":\"agent busy\"}");
+            else {
+                V2Head head; memset(&head,0,sizeof(head));
+                if (!state_read_meta(config, id, &meta)) memset(&meta, 0, sizeof(meta));
+                status = sync_decide(&scan, &config->games[index], &meta);
+                if (has_base && scan.dir_exists&&!recovery_pending(id)) {
+                    if (!hash_ok || !v2_state_read(id, &after_base, after_hash, sizeof(after_hash)) || after_base != base || strcmp(hash, after_hash)) status = SYNC_UNKNOWN;
+                    else if (v2_head_read(config, id, &head) == 1) {
+                        remote_revision=head.revision;
+                        if (strcmp(manifest.digest, hash)) status = head.revision!=base?SYNC_CONFLICT:SYNC_NEEDS_UPLOAD;
+                        else if (head.revision != base) status = SYNC_NEEDS_DOWNLOAD;
+                        else status = SYNC_IN_SYNC;
+                    }
+                }
+                if(!has_base&&!recovery_pending(id)){int rc=v2_head_read(config,id,&head);if(rc<0)status=SYNC_UNKNOWN;else if(head.exists){remote_revision=head.revision;if(scan.dir_exists)status=scan.file_count>0?SYNC_CONFLICT:SYNC_NEEDS_DOWNLOAD;}}
+                if(recovery_pending(id)){V2Head checked;int rc=v2_head_read(config,id,&checked);remote_checked=rc>=0;remote_revision=rc==1?checked.revision:0;memset(&head,0,sizeof(head));if(rc==1)head=checked;status=SYNC_CONFLICT;}
+                sb_puts(out, "{\"ok\":true,\"game\":");
+                sb_game_data(out, &config->games[index], index, &scan, &meta, status,remote_revision,remote_revision>0?&head:NULL,remote_checked||remote_revision>0);
+                sb_putc(out, '}');
+                if (have_cache) inspect_cache_save(cpath, cur_sig, inspect_now_100ns(), (const char*)out->buf, (int)out->len);
+                ss_engine_release(lock);
+            }
+            v2_free(&manifest);
         }
-        v2_free(&manifest);
-    }
     free(config);
 }
 
@@ -385,7 +466,11 @@ static void api_dispatch_impl(const char* request, int len, SB* out) {
     }
 
     if (_stricmp(cmd, "ping") == 0) {
-        sb_puts(out, "{\"ok\":true,\"app\":\"SaveSync\",\"version\":\"0.1.0\"}");
+        char pv[64] = { 0 }; w_to_u8(SS_VERSION_CURRENT, pv, sizeof(pv));
+        sb_printf(out, "{\"ok\":true,\"app\":\"SaveSync\",\"version\":\"%s\"}", pv);
+    } else if (_stricmp(cmd, "version") == 0) {
+        char vv[64] = { 0 }; w_to_u8(SS_VERSION_CURRENT, vv, sizeof(vv));
+        sb_printf(out, "{\"ok\":true,\"version\":\"%s\"}", vv);
     } else if (!_stricmp(cmd,"game-icon")) {Config* snapshot=(Config*)malloc(sizeof(Config));if(!snapshot||!presentation_config(snapshot))sb_puts(out,"{\"ok\":false}");else{int index=cfg_find_game(snapshot,id);if(index<0)sb_puts(out,"{\"ok\":false}");else media_game_icon(&snapshot->games[index],out);}free(snapshot);
     } else if (!_stricmp(cmd,"play-sound")) {char kind[32]={0};json_str(&j,json_get(&j,root,"kind"),kind,sizeof(kind));sb_printf(out,"{\"ok\":%s}",media_sound(kind)?"true":"false");
     } else if (!_stricmp(cmd,"remove-game")) {int index=cfg_find_game(c,id);Config* next=NULL;if(index<0)sb_puts(out,"{\"ok\":false,\"error\":\"Jogo não encontrado.\"}");else if(!(next=(Config*)malloc(sizeof(Config))))sb_puts(out,"{\"ok\":false,\"error\":\"Sem memória.\"}");else{Game removed=c->games[index];*next=*c;memmove(next->games+index,next->games+index+1,(next->game_count-index-1)*sizeof(Game));next->game_count--;if(cfg_save(next)){*c=*next;guard_reset();events_append("remove",removed.id,removed.name,0);sb_puts(out,"{\"ok\":true}");}else sb_puts(out,"{\"ok\":false,\"error\":\"Não foi possível remover o cadastro.\"}");free(next);}

@@ -67,7 +67,7 @@ export function CloudView({ games, remote, transport, interval, onOpenGame, devi
   </div>;
 }
 
-export function SettingsView({ device, remote, transport, interval, autostart, onToggleAutostart, rclonePath, onConfigure, onProbe, accent, onApplyAccent, highContrast, onApplyHighContrast, light, onApplyLight, motion, onApplyMotion, preferences, preferencesError, onSavePreferences, scale, onApplyScale, appearance, onApplyAppearance, onResetAppearance, showProgress, onApplyShowProgress }) {
+export function SettingsView({ device, remote, transport, interval, autostart, onToggleAutostart, rclonePath, onConfigure, onProbe, accent, onApplyAccent, highContrast, onApplyHighContrast, light, onApplyLight, motion, onApplyMotion, preferences, preferencesError, onSavePreferences, scale, onApplyScale, appearance, onApplyAppearance, onResetAppearance, showProgress, onApplyShowProgress, version, updateInfo, onCheckUpdates, onUpdateNow }) {
   const [prefsBusy, setPrefsBusy] = useState(false);
   const [retentionDraft, setRetention] = useState(null);
   const retention = retentionDraft || {historyKeep:preferences.historyKeep,historyDays:preferences.historyDays,historyMiB:preferences.historyMiB};
@@ -126,6 +126,7 @@ export function SettingsView({ device, remote, transport, interval, autostart, o
       <button className="btn ghost" onClick={()=>{setCustomAccent('#55BAAF');onResetAppearance();}}>Restaurar aparência padrão</button>
     </section>
     <section className="settings-card"><h3>Geral</h3>
+      <div className="setting-row"><div><strong>Versão do SaveSync</strong><span>{version || '—'}{updateInfo ? ` · última: ${updateInfo.latest}` : ''}</span></div><div style={{ display: 'flex', gap: 8, alignItems: 'center' }}><button className="btn ghost sm" onClick={onCheckUpdates}>Verificar atualizações</button>{updateInfo ? <button className="btn sm" onClick={onUpdateNow}>Atualizar agora</button> : null}</div></div>
       {device && <div className="setting-row device-setting"><div><strong>Este dispositivo</strong><span>{device}</span></div><Icon name="monitor" size={17} /></div>}
       <div className="setting-row"><div><strong>Iniciar com o Windows</strong><span>Mantém o agente disponível na bandeja.</span></div>
         <Toggle checked={autostart} onChange={onToggleAutostart} label="Iniciar com o Windows" />

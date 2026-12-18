@@ -128,6 +128,11 @@ export default function App() {
     } catch { /* ignore */ }
   };
 
+  const [appVersion, setAppVersion] = useState('');
+  useEffect(() => {
+    call({ cmd: 'version' }).then((r) => { if (r?.ok && r.version) setAppVersion(r.version); }).catch(() => {});
+  }, []);
+
   useEffect(() => {
     let alive = true;
     const check = () => call({ cmd: 'update-check' }, { timeoutMs: 15000 })
@@ -143,14 +148,17 @@ export default function App() {
     try {
       const start = await call({ cmd: 'update-start' });
       if (!start?.ok) throw new Error(start?.error || 'Não foi possível iniciar a atualização.');
+      let last = null;
       for (let i = 0; i < 240; i++) {
         await new Promise((r) => setTimeout(r, 700));
         const st = await call({ cmd: 'update-status' }, { timeoutMs: 5000 });
         if (!st?.ok) continue;
+        last = st;
         setUpdateProgress(st.progress || 0);
         if (st.state === 3) break;
         if (st.state === 4) throw new Error(st.error || 'Falha no download.');
       }
+      if (!last || last.state !== 3) throw new Error('Tempo esgotado ao baixar a atualização. Verifique sua conexão e tente novamente.');
       const done = await call({ cmd: 'update-install' });
       if (!done?.ok) throw new Error(done?.error || 'Falha ao instalar.');
       setUpdateBusy(false); setUpdateRestart(true);
@@ -671,6 +679,10 @@ export default function App() {
               onApplyMotion={setMotion}
               light={light}
               onApplyLight={applyLight}
+              appVersion={appVersion}
+              updateInfo={updateInfo}
+              onCheckUpdates={recheck}
+              onUpdateNow={startUpdate}
             />
           )}
         </main>
