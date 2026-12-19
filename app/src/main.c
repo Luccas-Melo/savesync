@@ -28,7 +28,7 @@
 #pragma comment(lib, "gdi32.lib")
 
 #define SS_APP_NAME L"SaveSync"
-#define SS_VERSION  L"0.1.2"
+#define SS_VERSION L"0.1.4"
 
 #define WM_TRAY_MSG  (WM_APP + 1)
 #define IDM_SYNC     1001

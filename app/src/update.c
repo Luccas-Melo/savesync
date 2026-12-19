@@ -374,7 +374,7 @@ int update_install(const wchar_t* zip, const wchar_t* appdir) {
         }
     }
     swprintf_s(script, _countof(script),
-        L"$ok=$true; Get-Content -LiteralPath '%ls' | ForEach-Object { $p=$_ -split '  ',2; if ($p.Count -eq 2 -and $p[1]) { $h=(Get-FileHash -LiteralPath (Join-Path '%ls' $p[1]) -Algorithm SHA256).Hash; if ($h -ne $p[0]) { $ok=$false } } }; if (-not $ok) { exit 1 }",
+        L"$ok=$true; Get-Content -LiteralPath '%ls' | ForEach-Object { $line=$_.Trim([char]0xFEFF,[char]0x000D).Trim(); $p=$line -split '  ',2; if ($p.Count -eq 2 -and $p[1]) { $h=(Get-FileHash -LiteralPath (Join-Path '%ls' $p[1].Trim()) -Algorithm SHA256).Hash; if ($h -ne $p[0].Trim()) { $ok=$false } } }; if (-not $ok) { exit 1 }",
         sums, stage);
     if (!ps_ok(script, &code) || code != 0) {
         swprintf_s(g_state.error, _countof(g_state.error), L"A verificação de integridade falhou; nada foi alterado.");

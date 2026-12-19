@@ -30,12 +30,13 @@ try {
 
   $exclude = @('SHA256SUMS.txt','Install-SaveSync.ps1','Instalar ou atualizar.bat')
   $sums = Join-Path $stage 'SHA256SUMS.txt'
-  Get-ChildItem -Path $stage -Recurse -File |
+  $lines = Get-ChildItem -Path $stage -Recurse -File |
     Where-Object { $exclude -notcontains $_.Name } |
     ForEach-Object {
       $rel = $_.FullName.Substring($stage.Length + 1).Replace('\','/')
       (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash + '  ' + $rel
-    } | Set-Content -LiteralPath $sums -Encoding UTF8
+    }
+  [IO.File]::WriteAllText($sums, ($lines -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
 
   if (Test-Path -LiteralPath $Out) { Remove-Item -LiteralPath $Out -Force }
   Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $Out -Force
