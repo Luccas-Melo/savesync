@@ -28,7 +28,7 @@
 #pragma comment(lib, "gdi32.lib")
 
 #define SS_APP_NAME L"SaveSync"
-#define SS_VERSION L"0.1.4"
+#define SS_VERSION L"0.1.5"
 
 #define WM_TRAY_MSG  (WM_APP + 1)
 #define IDM_SYNC     1001
@@ -245,7 +245,7 @@ static void attach_console(void) {
 
 static void print_status_full(void) {
     int i;
-    wprintf(L"SaveSync 0.1.4   device=%hs\n", g_cfg.device_id);
+    wprintf(L"SaveSync 0.1.5   device=%hs\n", g_cfg.device_id);
     wprintf(L"remote=%ls\n", g_cfg.remote);
     for (i = 0; i < g_cfg.game_count; i++) {
         Game* g = &g_cfg.games[i];
@@ -628,7 +628,7 @@ static int app_main(int argc, wchar_t** argv) {
         }
     }
     enrich_steam_ids();
-    LOGI("SaveSync 0.1.4 starting (device=%s, games=%d)", g_cfg.device_id, g_cfg.game_count);
+    LOGI("SaveSync 0.1.5 starting (device=%s, games=%d)", g_cfg.device_id, g_cfg.game_count);
 
     if (is_cli) {
         int rc = 0;
@@ -678,7 +678,7 @@ static int app_main(int argc, wchar_t** argv) {
             make_default_config();
             printf("config written to %%LOCALAPPDATA%%\\SaveSync\\config.json\n");
         } else {
-            printf("SaveSync 0.1.4\n"
+            printf("SaveSync 0.1.5\n"
                    "  --sync | --sync-upload | --sync-download\n"
                    "  --status\n"
                    "  --detect-json [pasta]  analisa e imprime candidatos em JSON, sem cadastrar\n"

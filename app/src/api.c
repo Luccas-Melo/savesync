@@ -25,7 +25,7 @@
 #include "preferences.h"
 #include "update.h"
 
-#define SS_VERSION_CURRENT L"0.1.4"
+#define SS_VERSION_CURRENT L"0.1.5"
 
 /* pending update info returned by "update-check" and used by "update-start" */
 static UpdateInfo g_pending;

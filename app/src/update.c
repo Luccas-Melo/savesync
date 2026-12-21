@@ -164,17 +164,84 @@ int     update_install_current(const wchar_t* appdir) {
     return update_install(zip, appdir);
 }
 
-int     update_check(const wchar_t* current, UpdateInfo* out) {
+/* ---------- cache do check (evita rate limit da API do GitHub) ---------- */
+#define UPDATE_CACHE_TTL_100NS (6*60*60*10000000LL) /* 6h */
+
+static int update_cache_path(wchar_t* out, int cch) {
+    wchar_t buf[1024];
+    DWORD n = GetEnvironmentVariableW(L"LOCALAPPDATA", buf, _countof(buf));
+    if (!n) return 0;
+    return _snwprintf_s(out, cch, _TRUNCATE, L"%ls\\SaveSync\\update-cache.txt", buf) >= 0;
+}
+
+static int update_cache_load(UpdateInfo* out, unsigned long long* ts_out) {
+    wchar_t path[1024];
+    if (!update_cache_path(path, _countof(path))) return 0;
+    FILE* f = _wfopen(path, L"rb");
+    if (!f) return 0;
+    char line[2304];
+    unsigned long long ts = 0;
+    wchar_t latest[64] = { 0 }, date[64] = { 0 }, url[2048] = { 0 };
+    int ok = 0;
+    while (fgets(line, sizeof(line), f)) {
+        if (sscanf(line, "TS %llu", &ts) == 1) ok = 1;
+        else if (sscanf(line, "LATEST %63[^\n]", latest) == 1) {}
+        else if (sscanf(line, "DATE %63[^\n]", date) == 1) {}
+        else if (sscanf(line, "URL %2047[^\n]", url) == 1) {}
+    }
+    fclose(f);
+    if (!ok) return 0;
+    wcsncpy_s(out->latest, _countof(out->latest), latest, _TRUNCATE);
+    wcsncpy_s(out->date, _countof(out->date), date, _TRUNCATE);
+    wcsncpy_s(out->url, _countof(out->url), url, _TRUNCATE);
+    *ts_out = ts;
+    return out->latest[0] != 0;
+}
+
+static int update_cache_save(const UpdateInfo* info) {
+    wchar_t path[1024];
+    if (!update_cache_path(path, _countof(path))) return 0;
+    FILE* f = _wfopen(path, L"wb");
+    if (!f) return 0;
+    fprintf(f, "TS %llu\nLATEST %ls\nDATE %ls\nURL %ls\n",
+            (unsigned long long)GetTickCount64(), info->latest, info->date, info->url);
+    fclose(f);
+    return 1;
+}
+
+/* ---------- check (synchronous, com cache) ---------- */
+int update_check(const wchar_t* current, UpdateInfo* out) {
     ZeroMemory(out, sizeof(*out));
     out->state = 0;
+
+    /* 1) cache recente (< 6h): não chama a API -> nunca dá 403 por abertura repetida */
+    UpdateInfo cached;
+    unsigned long long ts = 0;
+    if (update_cache_load(&cached, &ts) && ts &&
+        (GetTickCount64() - ts) < UPDATE_CACHE_TTL_100NS) {
+        if (update_is_newer(current, cached.latest)) { *out = cached; out->state = 0; return 1; }
+        out->state = 0; /* up to date */
+        return 1;
+    }
+
     char body[262144];
     DWORD status = 0;
     if (!http_get(SS_UPDATE_API, body, _countof(body), &status)) {
+        /* falha de rede: usa cache se houver */
+        if (update_cache_load(&cached, &ts) && ts) {
+            if (update_is_newer(current, cached.latest)) { *out = cached; out->state = 0; return 1; }
+            out->state = 0; return 1;
+        }
         swprintf_s(out->error, _countof(out->error), L"Não foi possível consultar o GitHub.");
         return 0;
     }
     if (status != 200) {
-        swprintf_s(out->error, _countof(out->error), L"O GitHub respondeu com o código %lu.", status);
+        /* 403/rate limit ou outro erro: usa o último conhecido em vez de falhar */
+        if (update_cache_load(&cached, &ts) && ts) {
+            if (update_is_newer(current, cached.latest)) { *out = cached; out->state = 0; return 1; }
+            out->state = 0; return 1; /* up to date */
+        }
+        swprintf_s(out->error, _countof(out->error), L"GitHub respondeu %lu. Tente novamente em alguns minutos.", status);
         return 0;
     }
     UpdateInfo rel;
@@ -183,6 +250,7 @@ int     update_check(const wchar_t* current, UpdateInfo* out) {
         swprintf_s(out->error, _countof(out->error), L"Resposta de atualização inválida.");
         return 0;
     }
+    update_cache_save(&rel); /* guarda para as próximas verificações */
     if (!update_is_newer(current, rel.latest)) {
         out->state = 0; /* up to date */
         return 1;
